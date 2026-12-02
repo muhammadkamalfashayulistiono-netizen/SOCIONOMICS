@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOCIONOMICS — Kelas XI-4 SMAN 4 Tasikmalaya</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* === 1. WARNA & DASAR === */
+:root {
+  --bg: #f6f4fc;
+  --surface: #ffffff;
+  --raise: #efeaf9;
+  --line: #ddd7ee;
+  --fg: #17102a;
+  --muted: #5b5272;
+  --pink: #e11d48;
+  --ungu: #7c3aed;
+  --hijau: #047857;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Poppins", sans-serif; background: var(--bg); color: var(--fg); line-height: 1.5; padding-bottom: 70px; }
+a { text-decoration: none; color: inherit; }
+.wrap { max-width: 1050px; margin: auto; padding: 0 16px; }
+
+/* === 2. HEADER & MENU === */
+header { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 18px; }
+.brand img { width: 40px; height: 40px; border-radius: 10px; object-fit: cover; }
+.menu-links { display: flex; gap: 14px; font-size: 13px; font-weight: 600; }
+.menu-links a:hover { color: var(--pink); }
+@media(max-width: 700px) { .menu-links { display: none; } }
+
+/* === 3. HERO (BANNER UTAMA) === */
+.hero { background: linear-gradient(135deg, #ff2d55, #c026d3, #4f46e5); color: #fff; padding: 36px 0 46px; }
+.hero-box { display: grid; gap: 24px; }
+@media(min-width: 800px) { .hero-box { grid-template-columns: 1.2fr .8fr; align-items: start; } }
+.badge { display: inline-block; background: rgba(255,255,255,.2); padding: 4px 12px; border-radius: 99px; font-size: 11px; font-weight: 700; }
+.hero-head { display: flex; align-items: center; gap: 14px; margin: 14px 0; }
+.hero-head img { width: 82px; height: 82px; border-radius: 20px; border: 2px solid #fff; object-fit: cover; }
+.hero h1 { font-size: 36px; font-weight: 900; line-height: 1.1; }
+.sorotan { background: rgba(0,0,0,.25); padding: 14px; border-radius: 16px; display: grid; gap: 8px; margin-top: 14px; font-size: 13px; }
+.sorotan-item { background: rgba(255,255,255,.12); padding: 8px 12px; border-radius: 10px; }
+.btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.btn { padding: 10px 18px; border-radius: 12px; font-weight: 700; font-size: 13px; cursor: pointer; border: none; display: inline-block; }
+.btn-putih { background: #fff; color: #4c1d95; }
+.btn-garis { border: 1.5px solid #fff; color: #fff; background: transparent; }
+
+/* KARTU HARI INI */
+.card-today { background: var(--surface); color: var(--fg); padding: 20px; border-radius: 20px; box-shadow: 0 12px 30px rgba(0,0,0,.2); }
+.card-today h2 { font-size: 20px; margin: 6px 0 12px; }
+.list-jadwal { list-style: none; display: grid; gap: 6px; margin-bottom: 12px; }
+.list-jadwal li { background: var(--raise); padding: 8px 12px; border-radius: 10px; font-size: 13px; display: flex; justify-content: space-between; gap: 8px; }
+.info-box { background: var(--raise); padding: 12px; border-radius: 12px; font-size: 12px; display: grid; gap: 4px; }
+
+/* === 4. STATISTIK & SEKSI === */
+.stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: -22px; }
+@media(min-width: 750px) { .stats { grid-template-columns: repeat(4, 1fr); } }
+.stat { padding: 16px; border-radius: 16px; color: #fff; }
+.stat:nth-child(1) { background: var(--pink); }
+.stat:nth-child(2) { background: var(--ungu); }
+.stat:nth-child(3) { background: var(--hijau); }
+.stat:nth-child(4) { background: #2563eb; }
+.stat b { font-size: 24px; display: block; }
+.stat span { font-size: 12px; opacity: .9; }
+
+section { padding: 44px 0; }
+section h2 { font-size: 26px; font-weight: 900; margin-bottom: 16px; }
+.grid-2 { display: grid; gap: 12px; }
+@media(min-width: 700px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+.grid-3 { display: grid; gap: 12px; }
+@media(min-width: 700px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
+
+.box { background: var(--surface); border: 1px solid var(--line); padding: 16px; border-radius: 16px; }
+.tag { display: inline-block; font-size: 10px; font-weight: 700; text-transform: uppercase; padding: 3px 8px; border-radius: 99px; background: var(--ungu); color: #fff; margin-bottom: 6px; }
+
+/* === 5. PIKET & ANGGOTA === */
+.piket-nav { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+.btn-sm { padding: 7px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); font-weight: 700; cursor: pointer; font-family: inherit; }
+.btn-sm.aktif { background: var(--ungu); color: #fff; border: none; }
+
+.search-box { width: 100%; max-width: 340px; padding: 10px 14px; border-radius: 12px; border: 1.5px solid var(--line); font-family: inherit; margin-bottom: 14px; }
+.members { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+@media(min-width: 750px) { .members { grid-template-columns: repeat(4, 1fr); } }
+.mem { background: var(--surface); border: 1px solid var(--line); padding: 12px; border-radius: 14px; text-align: left; cursor: pointer; font-family: inherit; }
+.mem.pengurus { background: linear-gradient(135deg, #7c3aed, #4c1d95); color: #fff; border: none; }
+.mem.dev { background: linear-gradient(135deg, #059669, #064e3b); color: #fff; border: none; }
+.mem-av { width: 42px; height: 42px; border-radius: 12px; background: rgba(124,58,237,.15); display: grid; place-items: center; font-weight: 800; margin-bottom: 8px; overflow: hidden; }
+.mem-av img { width: 100%; height: 100%; object-fit: cover; }
+
+/* === 6. UANG KAS === */
+.kas-card { background: var(--hijau); color: #fff; padding: 20px; border-radius: 18px; margin-bottom: 14px; }
+.tx-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: var(--raise); border-radius: 10px; margin-bottom: 8px; font-size: 13px; }
+.in { color: var(--hijau); font-weight: 700; }
+.out { color: var(--pink); font-weight: 700; }
+.badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.kbadge { font-size: 11px; padding: 4px 10px; border-radius: 99px; border: 1px solid var(--line); background: var(--surface); }
+.kbadge.lunas { color: var(--hijau); border-color: var(--hijau); }
+.kbadge.belum { color: var(--pink); border-color: var(--pink); }
+
+/* === 7. MODAL POPUP & MENU BAWAH === */
+dialog { border: none; border-radius: 20px; padding: 22px; max-width: 400px; width: 90%; margin: auto; }
+dialog::backdrop { background: rgba(0,0,0,.6); }
+.bottom-nav { position: fixed; bottom: 10px; left: 12px; right: 12px; background: rgba(255,255,255,.92); backdrop-filter: blur(12px); border: 1px solid var(--line); border-radius: 18px; display: flex; justify-content: space-around; padding: 10px; z-index: 30; font-size: 11px; font-weight: 700; box-shadow: 0 8px 24px rgba(0,0,0,.15); }
+@media(min-width: 701px) { .bottom-nav { display: none; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#beranda">
+      <img src="logo.jpg" alt="Logo" onerror="this.style.display='none'">
+      <span>SOCIONOMICS XI-4</span>
+    </a>
+    <nav class="menu-links">
+      <a href="#beranda">Beranda</a>
+      <a href="#pengumuman">Pengumuman</a>
+      <a href="#jadwal">Jadwal</a>
+      <a href="#piket">Piket</a>
+      <a href="#anggota">Anggota</a>
+      <a href="#kas">Uang Kas</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="beranda">
+  <div class="wrap hero-box">
+    <div>
+      <span class="badge">SMA Negeri 4 Tasikmalaya · Tahun Ajaran 2026/2027</span>
+      <div class="hero-head">
+        <img src="logo.jpg" alt="Logo XI-4" onerror="this.style.display='none'">
+        <div>
+          <h1>SOCIONOMICS</h1>
+          <p>XI-4 Grow Together · Rise Forever</p>
+        </div>
+      </div>
+      <div class="sorotan">
+        <b>Sorotan & Catatan Kelas:</b>
+        <div class="sorotan-item">🎂 Selamat ulang tahun <b>Mugis Badrun Nizar</b>!</div>
+        <div class="sorotan-item">💰 Kas nunggak: <b>Agis (Rp48.000)</b>, <b>Mugis (Rp14.000)</b>, <b>Devid (Rp8.000)</b>. Hubungi <b>Mutia</b>.</div>
+        <div class="sorotan-item">📚 Tugas nunggak: Coding C++ & Cerpen B. Indo (<b>Mugis, Agis, Devid</b>).</div>
+      </div>
+      <div class="btns">
+        <a class="btn btn-putih" href="#jadwal">Lihat Jadwal</a>
+        <a class="btn btn-garis" href="#kas">Cek Uang Kas</a>
+        <a class="btn btn-garis" href="https://siaga.sman4-tsm.sch.id/" target="_blank">Login Sasti Patas</a>
+      </div>
+    </div>
+
+    <div class="card-today" id="todayCard"></div>
+  </div>
+</section>
+
+<div class="wrap stats">
+  <div class="stat"><b>45</b><span>Siswa XI-4</span></div>
+  <div class="stat"><b id="statSaldo">Rp0</b><span>Saldo Kas Kelas</span></div>
+  <div class="stat"><b>9 Orang</b><span>Piket per Hari</span></div>
+  <div class="stat"><b>Rp2.000</b><span>Kas / Minggu</span></div>
+</div>
+
+<section id="pengumuman">
+  <div class="wrap">
+    <h2>📢 Pengumuman & Aturan</h2>
+    <div class="grid-2" id="annList"></div>
+  </div>
+</section>
+
+<section id="jadwal" style="background:var(--raise)">
+  <div class="wrap">
+    <h2>📅 Jadwal Pelajaran & Ujian ASAS</h2>
+    <div class="piket-nav">
+      <button class="btn-sm aktif" id="btnUjian" onclick="pilihMode('ujian')">Jadwal Ujian ASAS</button>
+      <button class="btn-sm" id="btnBiasa" onclick="pilihMode('biasa')">Pelajaran Biasa</button>
+    </div>
+    <div class="grid-3" id="jadwalGrid"></div>
+  </div>
+</section>
+
+<section id="piket">
+  <div class="wrap">
+    <h2>🧹 Jadwal Piket Mingguan</h2>
+    <div class="piket-nav">
+      <button class="btn-sm" onclick="geserMinggu(-1)">← Minggu Lalu</button>
+      <span class="btn-sm" id="labelMinggu">Minggu Ini</span>
+      <button class="btn-sm" onclick="geserMinggu(1)">Minggu Depan →</button>
+      <button class="btn-sm aktif" onclick="acakPiket()">🎲 Acak Baru</button>
+    </div>
+    <div class="grid-3" id="piketGrid"></div>
+  </div>
+</section>
+
+<section id="anggota" style="background:var(--raise)">
+  <div class="wrap">
+    <h2>👥 Struktur & 45 Anggota Kelas</h2>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:12px">Wali Kelas: <b>Fahmi Muhammad, S.Pd.</b> · KM: <b>Sunny</b> · Bendahara: <b>Mutia Muflihah</b></p>
+    <input class="search-box" id="cariSiswa" type="search" placeholder="Cari nama atau nomor absen..." oninput="tampilSiswa()">
+    <div class="members" id="memberGrid"></div>
+  </div>
+</section>
+
+<section id="kas">
+  <div class="wrap">
+    <h2>💵 Uang Kas Kelas XI-4</h2>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:14px">
+      Kas kelas sebesar <b>Rp2.000/minggu</b> dikelola oleh Pengelola Kas (<b>Mutia Muflihah</b>) bersama Bendahara Kelas untuk kebutuhan kebersihan, perlengkapan kelas, dan kegiatan bersama XI-4 Socionomics.
+    </p>
+    <div class="kas-card" id="kasHeader"></div>
+    <div class="grid-2">
+      <div class="box">
+        <h3 style="margin-bottom:10px">Riwayat Transaksi</h3>
+        <div id="txList"></div>
+      </div>
+      <div class="box">
+        <h3 style="margin-bottom:10px">Kebutuhan & Belanja Kelas</h3>
+        <div id="needList"></div>
+      </div>
+    </div>
+    <div class="box" style="margin-top:14px">
+      <h3 style="margin-bottom:6px">Status Kas Minggu Ini (Rp2.000/minggu)</h3>
+      <div class="badges" id="statusKasSiswa"></div>
+    </div>
+  </div>
+</section>
+
+<footer style="background:#17102a;color:#fff;padding:30px 0;text-align:center;font-size:13px">
+  <div class="wrap">
+    <b>SOCIONOMICS · Kelas XI-4 SMAN 4 Tasikmalaya</b>
+    <p style="opacity:.75;margin-top:4px">Dibuat oleh Muhammad Kamal · Instagram: @xi4.socionomics</p>
+  </div>
+</footer>
+
+<nav class="bottom-nav">
+  <a href="#beranda">🏠 Beranda</a>
+  <a href="#jadwal">📅 Jadwal</a>
+  <a href="#piket">🧹 Piket</a>
+  <a href="#anggota">👥 Anggota</a>
+  <a href="#kas">💰 Kas</a>
+</nav>
+
+<dialog id="modalSiswa"><div id="modalIsi"></div></dialog>
+
+<script>
+const HARI = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+
+const PENGUMUMAN = [
+  { tag: 'Ujian', judul: 'Asesmen Sumatif Akhir Semester (ASAS)', isi: '30 Nov – 8 Des 2026. Sarapan MBG 06.30–07.00, ujian mulai 07.00–10.00.' },
+  { tag: 'Aturan', judul: 'Aturan Kelas XI-4 Socionomics', isi: 'Datang tepat waktu, dokumentasi piket harian, angkat bangku sebelum pulang, siram tanaman.' },
+  { tag: 'Tugas', judul: 'Informatika: Materi Looping C++', isi: 'Catat materi, buat flowchart & coding C++ di kertas A4, kirim screenshot ke grup.' },
+  { tag: 'Ulangan', judul: 'PJOK: Tes Lari Estafet', isi: 'Persiapkan fisik untuk tes lari estafet pada pertemuan berikutnya.' }
+];
+
+const JADWAL_UJIAN = [
+  { hari: 'Senin, 30 Nov', mapel: ['07.00 Ekonomi (Bu Tini)', '08.30 Pend. Agama Islam (Pak Hendri)'] },
+  { hari: 'Selasa, 1 Des', mapel: ['07.00 PPKn (Bu Erma)', '08.30 Matematika (Bu Yuli)'] },
+  { hari: 'Rabu, 2 Des', mapel: ['07.00 B. Sunda (Pak Angga)', '08.30 B. Indonesia (Pak Asep)'] },
+  { hari: 'Kamis, 3 Des', mapel: ['07.00 PKWU (Bu Titin)', '08.30 B. Inggris (Bu Tika)'] },
+  { hari: 'Jumat, 4 Des', mapel: ['07.00 Sejarah (Bu Lia)', '08.30 B. Jerman (Bu Neneng)'] },
+  { hari: 'Senin, 7 Des', mapel: ['07.00 PJOK (Pak Fahmi)', '08.30 Informatika (Bu Azizah)'] },
+  { hari: 'Selasa, 8 Des', mapel: ['07.00 Sosiologi (Pak Agung)', '08.30 Seni Budaya (Bu Euis)'] }
+];
+
+const JADWAL_BIASA = {
+  1: { seragam: 'PSAS Lengkap', mapel: ['Upacara Bendera', 'Bahasa Indonesia', 'Sosiologi', 'Pend. Agama Islam', 'Bahasa Inggris'] },
+  2: { seragam: 'Batik', mapel: ['Pembiasaan Pagi', 'Sosiologi', 'PKWU', 'Seni Budaya', 'Informatika'] },
+  3: { seragam: 'Pramuka', mapel: ['Pembiasaan Pagi', 'Sejarah', 'Bahasa Jerman', 'PPKn', 'Ekonomi'] },
+  4: { seragam: 'Pangsi / Kebaya', mapel: ['Pembiasaan Pagi', 'Bahasa Sunda', 'BP/BK', 'Informatika', 'Bahasa Jerman'] },
+  5: { seragam: 'Busana Muslim', mapel: ['Pembiasaan Pagi', 'Ekonomi', 'PJOK', 'Matematika', 'Kewalikelasan'] }
+};
+
+const KAS_DATA = {
+  nominal: 2000,
+  pengelola: 'Mutia Muflihah',
+  belumBayar: [5, 21, 22],
+  transaksi: [
+    { tgl: '1 Des 2026', ket: 'Kas mingguan XI-4 (42 siswa × Rp2.000 via Mutia)', tipe: 'in', jml: 84000 },
+    { tgl: '28 Nov 2026', ket: 'Beli sapu ijuk, pel lantai & pengharum ruangan', tipe: 'out', jml: 45000 },
+    { tgl: '24 Nov 2026', ket: 'Kas mingguan XI-4 (43 siswa × Rp2.000)', tipe: 'in', jml: 86000 },
+    { tgl: '20 Nov 2026', ket: 'Fotokopi soal latihan & perlengkapan kelas', tipe: 'out', jml: 25000 },
+    { tgl: '17 Nov 2026', ket: 'Saldo awal & kas minggu pertama', tipe: 'in', jml: 90000 }
+  ],
+  kebutuhan: [
+    { item: 'Sapu ijuk baru (2 pcs) & pengki', harga: 45000, status: 'Prioritas' },
+    { item: 'Gorden jendela kelas XI-4', harga: 145000, status: 'Prioritas' },
+    { item: 'Galon air minum & tisu kelas', harga: 30000, status: 'Minggu ini' },
+    { item: 'Kain pel & cairan pembersih lantai', harga: 42000, status: 'Minggu ini' }
+  ]
+};
+
+const SISWA = [
+  { absen:1, nis:'10005', nama:'AISYAH ARINAL HAQ', panggilan:'Aisyah', jk:'P', peran:'Sekretaris & Keagamaan' },
+  { absen:2, nis:'10401', nama:'ASTARI PUTRI MARTIANI', panggilan:'Astari', jk:'P', peran:'Wakil Bendahara' },
+  { absen:3, nis:'10256', nama:'AULIA AMALI', panggilan:'Aulia', jk:'P' },
+  { absen:4, nis:'10355', nama:'DESWITA NAFISAH MUTMAINAH', panggilan:'Deswita', jk:'P' },
+  { absen:5, nis:'10113', nama:'DEVID RAIS EL HAKIEM', panggilan:'Devid', jk:'L', catatan:'Kas nunggak Rp8.000 (4 minggu)' },
+  { absen:6, nis:'10164', nama:'FAIZA ALYA NAZHIFA', panggilan:'Faiza', jk:'P' },
+  { absen:7, nis:'10259', nama:'FARHAN FATHUN NASIR', panggilan:'Farhan', jk:'L' },
+  { absen:8, nis:'10312', nama:'FASYA ALIA KIRANA', panggilan:'Fasya', jk:'P' },
+  { absen:9, nis:'10407', nama:'FAYZA KULLA AZMINA NUGRAHA', panggilan:'Fayza', jk:'P' },
+  { absen:10, nis:'10216', nama:'GIBRAN EL FIKRI SUDRAJAT', panggilan:'Gibran', jk:'L', peran:'Seksi Keamanan' },
+  { absen:11, nis:'10070', nama:'ICHA NURAENI', panggilan:'Icha', jk:'P', peran:'Seksi Kebersihan' },
+  { absen:12, nis:'10413', nama:'INDIRA NAJMA FADILAH', panggilan:'Indira', jk:'P' },
+  { absen:13, nis:'10465', nama:'INTAN MELANI', panggilan:'Intan', jk:'P' },
+  { absen:14, nis:'10118', nama:'IRENA DEWI APRILIANTY', panggilan:'Irena', jk:'P' },
+  { absen:15, nis:'10073', nama:'JIHAN FAUZIAH', panggilan:'Jihan', jk:'P' },
+  { absen:16, nis:'10218', nama:'JOVITA INDAH KAMILA', panggilan:'Jovita', jk:'P' },
+  { absen:17, nis:'10414', nama:'KANIA TRI LESTARI', panggilan:'Kania', jk:'P' },
+  { absen:18, nis:'10121', nama:'KAYLA FAIHA RANJANI', panggilan:'Kayla', jk:'P' },
+  { absen:19, nis:'10319', nama:'KEYLA MANIKA ROSADI', panggilan:'Keyla', jk:'P', peran:'Wakil Sekretaris' },
+  { absen:20, nis:'10368', nama:'MEGA NURAPRILIYA SUTRISNO', panggilan:'Mega', jk:'P' },
+  { absen:21, nis:'10126', nama:'MUGIS BADRUN NIZAR', panggilan:'Mugis', jk:'L', peran:'Seksi Keamanan', catatan:'Ulang tahun ke-17! Kas nunggak Rp14.000' },
+  { absen:22, nis:'10472', nama:'MUHAMMAD AGIS', panggilan:'Agis', jk:'L', catatan:'Kas nunggak Rp48.000 — hubungi Mutia' },
+  { absen:23, nis:'10030', nama:'MUHAMMAD KAMAL FASHA YULISTIONO', panggilan:'Kamal', jk:'L', peran:'Web Developer', dev:true, foto:'Kagari Mimi.jpe' },
+  { absen:24, nis:'10228', nama:'MUTIA MUFLIHAH', panggilan:'Mutia', jk:'P', peran:'Bendahara & Pengelola Kas' },
+  { absen:25, nis:'10330', nama:'NEYSHA RAYA AGUSTINA', panggilan:'Neysha', jk:'P' },
+  { absen:26, nis:'10331', nama:'NINA HERLINA', panggilan:'Nina', jk:'P' },
+  { absen:27, nis:'10376', nama:'NIRWAN RAMDHANI', panggilan:'Nirwan', jk:'L' },
+  { absen:28, nis:'10186', nama:'PUTRI TAMI SONIA', panggilan:'Putri', jk:'P' },
+  { absen:29, nis:'10336', nama:'RAHMANIA NAUFA HASHIFAH', panggilan:'Rahmania', jk:'P', peran:'Seksi Kebersihan' },
+  { absen:30, nis:'10485', nama:'RD. ANNAISHA PUTRI', panggilan:'Annaisha', jk:'P' },
+  { absen:31, nis:'10189', nama:'REGYA ASTIARA', panggilan:'Regya', jk:'P' },
+  { absen:32, nis:'10139', nama:'REYZIA BUANA', panggilan:'Reyzia', jk:'L' },
+  { absen:33, nis:'10044', nama:'SELI DELYANA', panggilan:'Seli', jk:'P' },
+  { absen:34, nis:'10244', nama:'SEPHAND KURNIA HANDHINO', panggilan:'Sephand', jk:'L' },
+  { absen:35, nis:'10292', nama:'SHAZIA TANISHA ISKANDAR', panggilan:'Shazia', jk:'P' },
+  { absen:36, nis:'10489', nama:'SIPA NURMAULIDA', panggilan:'Sipa', jk:'P' },
+  { absen:37, nis:'10443', nama:'SUNNY AL-FAIRUZ PRATONO', panggilan:'Sunny', jk:'L', peran:'Ketua Murid (KM)' },
+  { absen:38, nis:'10094', nama:'SYAHRINI AMELIA OKTAPIANI', panggilan:'Syahrini', jk:'P' },
+  { absen:39, nis:'10046', nama:'SYIFA NURHALIMAH', panggilan:'Syifa', jk:'P' },
+  { absen:40, nis:'10146', nama:'TEGUH APRILIANSYAH', panggilan:'Teguh', jk:'L' },
+  { absen:41, nis:'10147', nama:'TIARA FITRI RAMADHANI', panggilan:'Tiara', jk:'P' },
+  { absen:42, nis:'10097', nama:'TRESNA RAMADHANI', panggilan:'Tresna', jk:'P' },
+  { absen:43, nis:'10048', nama:'ZAHRA NUR FITRIA', panggilan:'Zahra', jk:'P' },
+  { absen:44, nis:'10198', nama:'ZIKA SASKIA GUNAWAN', panggilan:'Zika', jk:'P' },
+  { absen:45, nis:'10394', nama:'ZIYAD JAHAURY NURDIN', panggilan:'Ziyad', jk:'L', peran:'Wakil Ketua Murid' }
+];
+
+const rp = (angka) => 'Rp' + angka.toLocaleString('id-ID');
+let offsetMinggu = 0;
+let seedAcak = 1;
+
+function tampilHariIni() {
+  const hariIni = new Date().getDay();
+  const d = (hariIni >= 1 && hariIni <= 5) ? hariIni : 1;
+  const info = JADWAL_BIASA[d];
+  document.getElementById('todayCard').innerHTML = `
+    <span class="tag">Info Hari Sekolah (${HARI[d]})</span>
+    <h2>Jadwal & Seragam ${HARI[d]}</h2>
+    <ul class="list-jadwal">
+      ${info.mapel.map((m, i) => `<li><span>Jam ke-${i+1}</span><b>${m}</b></li>`).join('')}
+    </ul>
+    <div class="info-box">
+      <div>👕 <b>Seragam:</b> ${info.seragam}</div>
+      <div>💰 <b>Kas Mingguan:</b> Rp2.000 (ke Mutia Muflihah)</div>
+    </div>
+  `;
+}
+
+function tampilPengumuman() {
+  document.getElementById('annList').innerHTML = PENGUMUMAN.map(p => `
+    <div class="box">
+      <span class="tag">${p.tag}</span>
+      <h3>${p.judul}</h3>
+      <p style="font-size:13px;color:var(--muted);margin-top:4px">${p.isi}</p>
+    </div>
+  `).join('');
+}
+
+function pilihMode(mode) {
+  document.getElementById('btnUjian').classList.toggle('aktif', mode === 'ujian');
+  document.getElementById('btnBiasa').classList.toggle('aktif', mode === 'biasa');
+  const grid = document.getElementById('jadwalGrid');
+  if (mode === 'ujian') {
+    grid.innerHTML = JADWAL_UJIAN.map(u => `
+      <div class="box">
+        <span class="tag">Ujian ASAS</span>
+        <h3 style="margin-bottom:8px">${u.hari}</h3>
+        ${u.mapel.map(m => `<p style="font-size:13px">• ${m}</p>`).join('')}
+      </div>
+    `).join('');
+  } else {
+    grid.innerHTML = [1,2,3,4,5].map(d => `
+      <div class="box">
+        <span class="tag">${JADWAL_BIASA[d].seragam}</span>
+        <h3 style="margin-bottom:8px">${HARI[d]}</h3>
+        ${JADWAL_BIASA[d].mapel.map(m => `<p style="font-size:13px">• ${m}</p>`).join('')}
+      </div>
+    `).join('');
+  }
+}
+
+function tampilPiket() {
+  const label = offsetMinggu === 0 ? 'Minggu Ini' : (offsetMinggu > 0 ? `Minggu +${offsetMinggu}` : `Minggu ${offsetMinggu}`);
+  document.getElementById('labelMinggu').textContent = label;
+
+  let daftar = SISWA.map(s => s.panggilan);
+  let angka = Math.abs(offsetMinggu * 17 + seedAcak * 31) + 5;
+  for (let i = daftar.length - 1; i > 0; i--) {
+    angka = (angka * 9301 + 49297) % 233280;
+    const j = Math.floor((angka / 233280) * (i + 1));
+    [daftar[i], daftar[j]] = [daftar[j], daftar[i]];
+  }
+
+  document.getElementById('piketGrid').innerHTML = [1,2,3,4,5].map((d, idx) => {
+    const grup = daftar.slice(idx * 9, (idx + 1) * 9);
+    return `
+      <div class="box">
+        <span class="tag">9 Siswa</span>
+        <h3 style="margin-bottom:8px">${HARI[d]}</h3>
+        <p style="font-size:12px"><b>Menyapu:</b> ${grup.slice(0,3).join(', ')}</p>
+        <p style="font-size:12px"><b>Buang Sampah:</b> ${grup.slice(3,6).join(', ')}</p>
+        <p style="font-size:12px"><b>Mengepel:</b> ${grup.slice(6,9).join(', ')}</p>
+      </div>
+    `;
+  }).join('');
+}
+function geserMinggu(arah) { offsetMinggu += arah; tampilPiket(); }
+function acakPiket() { seedAcak++; tampilPiket(); }
+
+function tampilSiswa() {
+  const kata = document.getElementById('cariSiswa').value.toLowerCase();
+  const hasil = SISWA.filter(s => s.nama.toLowerCase().includes(kata) || String(s.absen) === kata);
+  document.getElementById('memberGrid').innerHTML = hasil.map(s => {
+    const cls = s.dev ? 'mem dev' : (s.peran ? 'mem pengurus' : 'mem');
+    const av = s.foto ? `<img src="${s.foto}" onerror="this.parentElement.textContent='${s.nama[0]}'">` : s.nama[0];
+    return `
+      <button class="${cls}" onclick="bukaProfil(${s.absen})">
+        <div class="mem-av">${av}</div>
+        <b style="font-size:13px;display:block">#${s.absen} ${s.nama}</b>
+        <small style="opacity:.85;font-size:11px">${s.peran || 'Peserta Didik XI-4'}</small>
+      </button>
+    `;
+  }).join('');
+}
+
+function bukaProfil(absen) {
+  const s = SISWA.find(x => x.absen === absen);
+  document.getElementById('modalIsi').innerHTML = `
+    <span class="tag">Absen #${s.absen} · NIS ${s.nis}</span>
+    <h3 style="margin:6px 0">${s.nama}</h3>
+    <p style="font-size:13px;color:var(--muted)">Jabatan: <b>${s.peran || 'Siswa XI-4 Socionomics'}</b></p>
+    ${s.catatan ? `<p style="margin-top:10px;padding:10px;background:#ffe4e6;color:#be123c;border-radius:10px;font-size:12px"><b>Catatan:</b> ${s.catatan}</p>` : ''}
+    <button class="btn btn-putih" style="margin-top:14px;width:100%;border:1px solid var(--line)" onclick="document.getElementById('modalSiswa').close()">Tutup</button>
+  `;
+  document.getElementById('modalSiswa').showModal();
+}
+
+function tampilKas() {
+  let masuk = 0, keluar = 0;
+  KAS_DATA.transaksi.forEach(t => t.tipe === 'in' ? masuk += t.jml : keluar += t.jml);
+  const saldo = masuk - keluar;
+
+  document.getElementById('statSaldo').textContent = rp(saldo);
+  document.getElementById('kasHeader').innerHTML = `
+    <span style="font-size:12px;opacity:.9">Saldo Kas Saat Ini (Setoran Rp2.000/minggu)</span>
+    <h3 style="font-size:32px;font-weight:900;margin:4px 0">${rp(saldo)}</h3>
+    <p style="font-size:12px">Pemasukan: ${rp(masuk)} · Pengeluaran: ${rp(keluar)} · Pengelola: <b>${KAS_DATA.pengelola}</b></p>
+  `;
+
+  document.getElementById('txList').innerHTML = KAS_DATA.transaksi.map(t => `
+    <div class="tx-row">
+      <div><b>${t.ket}</b><br><small style="color:var(--muted)">${t.tgl}</small></div>
+      <span class="${t.tipe}">${t.tipe === 'in' ? '+' : '-'}${rp(t.jml)}</span>
+    </div>
+  `).join('');
+
+  document.getElementById('needList').innerHTML = KAS_DATA.kebutuhan.map(k => `
+    <div class="tx-row">
+      <div><b>${k.item}</b><br><small style="color:var(--muted)">Status: ${k.status}</small></div>
+      <b>${rp(k.harga)}</b>
+    </div>
+  `).join('');
+
+  document.getElementById('statusKasSiswa').innerHTML = SISWA.map(s => {
+    const belum = KAS_DATA.belumBayar.includes(s.absen);
+    return `<span class="kbadge ${belum ? 'belum' : 'lunas'}">${s.absen}. ${s.panggilan} (${belum ? 'Belum' : 'Lunas'})</span>`;
+  }).join('');
+}
+
+tampilHariIni();
+tampilPengumuman();
+pilihMode('ujian');
+tampilPiket();
+tampilSiswa();
+tampilKas();
+</script>
+</body>
+</html>
