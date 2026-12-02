@@ -2,290 +2,785 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>SOCIONOMICS — Kelas XI-4 SMAN 4 Tasikmalaya</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* === 1. WARNA & DASAR === */
-:root {
-  --bg: #f6f4fc;
-  --surface: #ffffff;
-  --raise: #efeaf9;
-  --line: #ddd7ee;
-  --fg: #17102a;
-  --muted: #5b5272;
-  --pink: #e11d48;
-  --ungu: #7c3aed;
-  --hijau: #047857;
+:root{
+  --bg:#f6f4fc;
+  --bg2:#ebe7f8;
+  --surface:#ffffff;
+  --raise:#f1eefa;
+  --line:#ddd7ee;
+  --fg:#17102a;
+  --muted:#5b5272;
+  --accent:#e11d48;
+  --accent2:#7c3aed;
+  --ok:#047857;
+  --warn:#b45309;
+  --h1:#ff2d55;
+  --h2:#c026d3;
+  --h3:#4f46e5;
+  --strip-bg:#17102a;
+  --strip-fg:#ffffff;
+  --font-body:"Poppins",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --bar-h:68px;
+  --dock-h:72px;
+  color-scheme:light;
 }
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: "Poppins", sans-serif; background: var(--bg); color: var(--fg); line-height: 1.5; padding-bottom: 70px; }
-a { text-decoration: none; color: inherit; }
-.wrap { max-width: 1050px; margin: auto; padding: 0 16px; }
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0c0918;--bg2:#130f27;--surface:#1b1534;--raise:#251d48;--line:#352b63;--fg:#f6f2ff;--muted:#b4a9d6;
+    --accent:#ff4d6d;--accent2:#a78bfa;--ok:#34d399;--warn:#fbbf24;
+    --h1:#d9264f;--h2:#8b1fb0;--h3:#3b3bb3;--strip-bg:#f6f2ff;--strip-fg:#17102a;color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0c0918;--bg2:#130f27;--surface:#1b1534;--raise:#251d48;--line:#352b63;--fg:#f6f2ff;--muted:#b4a9d6;
+  --accent:#ff4d6d;--accent2:#a78bfa;--ok:#34d399;--warn:#fbbf24;
+  --h1:#d9264f;--h2:#8b1fb0;--h3:#3b3bb3;--strip-bg:#f6f2ff;--strip-fg:#17102a;color-scheme:dark;
+}
 
-/* === 2. HEADER & MENU === */
-header { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-.nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-.brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 18px; }
-.brand img { width: 40px; height: 40px; border-radius: 10px; object-fit: cover; }
-.menu-links { display: flex; gap: 14px; font-size: 13px; font-weight: 600; }
-.menu-links a:hover { color: var(--pink); }
-@media(max-width: 700px) { .menu-links { display: none; } }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 15px/1.6 var(--font-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:35;background:var(--surface)}
+h1,h2,h3,p{margin:0}
+h1,h2{text-wrap:balance}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 
-/* === 3. HERO (BANNER UTAMA) === */
-.hero { background: linear-gradient(135deg, #ff2d55, #c026d3, #4f46e5); color: #fff; padding: 36px 0 46px; }
-.hero-box { display: grid; gap: 24px; }
-@media(min-width: 800px) { .hero-box { grid-template-columns: 1.2fr .8fr; align-items: start; } }
-.badge { display: inline-block; background: rgba(255,255,255,.2); padding: 4px 12px; border-radius: 99px; font-size: 11px; font-weight: 700; }
-.hero-head { display: flex; align-items: center; gap: 14px; margin: 14px 0; }
-.hero-head img { width: 82px; height: 82px; border-radius: 20px; border: 2px solid #fff; object-fit: cover; }
-.hero h1 { font-size: 36px; font-weight: 900; line-height: 1.1; }
-.sorotan { background: rgba(0,0,0,.25); padding: 14px; border-radius: 16px; display: grid; gap: 8px; margin-top: 14px; font-size: 13px; }
-.sorotan-item { background: rgba(255,255,255,.12); padding: 8px 12px; border-radius: 10px; }
-.btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
-.btn { padding: 10px 18px; border-radius: 12px; font-weight: 700; font-size: 13px; cursor: pointer; border: none; display: inline-block; }
-.btn-putih { background: #fff; color: #4c1d95; }
-.btn-garis { border: 1.5px solid #fff; color: #fff; background: transparent; }
+/* Top Header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:color-mix(in srgb,var(--surface) 90%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:12px;height:var(--bar-h)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0}
+.brand-logo{width:42px;height:42px;border-radius:12px;overflow:hidden;flex:none;background:#1e3a8a;border:1px solid var(--line);display:grid;place-items:center;box-shadow:0 6px 16px -4px rgba(124,58,237,.35)}
+.brand-logo img{width:100%;height:100%;object-fit:cover;display:block}
+.brand-txt{display:grid;line-height:1.15;min-width:0}
+.brand-title{font-weight:900;font-size:18px;letter-spacing:.02em;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.brand-sub{font-size:12px;font-weight:600;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
-/* KARTU HARI INI */
-.card-today { background: var(--surface); color: var(--fg); padding: 20px; border-radius: 20px; box-shadow: 0 12px 30px rgba(0,0,0,.2); }
-.card-today h2 { font-size: 20px; margin: 6px 0 12px; }
-.list-jadwal { list-style: none; display: grid; gap: 6px; margin-bottom: 12px; }
-.list-jadwal li { background: var(--raise); padding: 8px 12px; border-radius: 10px; font-size: 13px; display: flex; justify-content: space-between; gap: 8px; }
-.info-box { background: var(--raise); padding: 12px; border-radius: 12px; font-size: 12px; display: grid; gap: 4px; }
+.links{display:none;margin-left:auto;gap:4px;position:relative;padding:4px;border-radius:99px;background:color-mix(in srgb,var(--raise) 65%,transparent);border:1px solid var(--line)}
+.links-pill{position:absolute;top:0;left:0;border-radius:99px;background:linear-gradient(135deg,color-mix(in srgb,var(--h1) 88%,transparent),color-mix(in srgb,var(--h3) 88%,transparent));box-shadow:0 6px 18px -4px rgba(225,29,72,.45),inset 0 1px 1px rgba(255,255,255,.35);transition:transform .42s cubic-bezier(.34,1.56,.64,1),width .42s cubic-bezier(.34,1.56,.64,1);pointer-events:none;z-index:0}
+.links a{position:relative;z-index:1;padding:7px 14px;border-radius:99px;color:var(--muted);text-decoration:none;font-size:13px;font-weight:600;transition:color .25s}
+.links a:hover{color:var(--fg)}
+.links a[aria-current="true"]{color:#fff}
 
-/* === 4. STATISTIK & SEKSI === */
-.stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: -22px; }
-@media(min-width: 750px) { .stats { grid-template-columns: repeat(4, 1fr); } }
-.stat { padding: 16px; border-radius: 16px; color: #fff; }
-.stat:nth-child(1) { background: var(--pink); }
-.stat:nth-child(2) { background: var(--ungu); }
-.stat:nth-child(3) { background: var(--hijau); }
-.stat:nth-child(4) { background: #2563eb; }
-.stat b { font-size: 24px; display: block; }
-.stat span { font-size: 12px; opacity: .9; }
+.icon-btn{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:var(--raise);border:1px solid var(--line);color:var(--fg);cursor:pointer;padding:0;flex:none;margin-left:auto;transition:transform .15s,background .15s}
+.icon-btn:hover{background:var(--line)}
+.icon-btn svg{width:22px;height:22px}
+@media (min-width:900px){.links{display:flex}.icon-btn{margin-left:8px}}
 
-section { padding: 44px 0; }
-section h2 { font-size: 26px; font-weight: 900; margin-bottom: 16px; }
-.grid-2 { display: grid; gap: 12px; }
-@media(min-width: 700px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
-.grid-3 { display: grid; gap: 12px; }
-@media(min-width: 700px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
+/* Drawer Menu */
+.scrim{position:fixed;inset:0;background:rgba(10,6,24,.68);backdrop-filter:blur(4px);z-index:50;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.drawer{position:fixed;top:0;bottom:0;right:0;width:min(340px,90vw);background:var(--surface);border-left:1px solid var(--line);z-index:60;transform:translateX(100%);visibility:hidden;transition:transform .3s cubic-bezier(.16,1,.3,1),visibility .3s;
+  padding:calc(18px + env(safe-area-inset-top,0px)) calc(18px + env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) 18px;display:flex;flex-direction:column;gap:18px;overflow-y:auto}
+body.menu-open .scrim{opacity:1;visibility:visible}
+body.menu-open .drawer{transform:none;visibility:visible}
+.drawer-profile{display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;background:var(--raise);border:1px solid var(--line);text-decoration:none;transition:border-color .15s}
+.drawer-profile:hover{border-color:var(--accent2)}
+.drawer-av{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--h1),var(--h3));color:#fff;display:grid;place-items:center;flex:none}
+.drawer-av svg{width:22px;height:22px}
+.drawer-ptxt{min-width:0;flex:1}
+.drawer-ptxt small{display:block;font-size:11px;color:var(--muted)}
+.drawer-ptxt b{display:block;font-size:15px;font-weight:800;color:var(--fg)}
+.drawer-group{display:grid;gap:6px}
+.drawer-lbl{font-family:var(--font-mono);font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);padding-left:6px;margin-bottom:2px}
+.drawer-item{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;text-decoration:none;color:var(--fg);background:transparent;border:1px solid transparent;font-weight:600;font-size:14px;cursor:pointer;font-family:inherit;text-align:left;width:100%;transition:background .15s,border-color .15s}
+.drawer-item:hover,.drawer-item.active{background:var(--raise);border-color:var(--line)}
+.drawer-item svg{width:20px;height:20px;flex:none}
+.drawer-ig{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;text-decoration:none;color:var(--fg);background:var(--raise);border:1px solid var(--line)}
+.drawer-ig:hover{border-color:#e1306c}
+.ig-badge{width:36px;height:36px;border-radius:10px;background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff;display:grid;place-items:center;flex:none}
+.ig-badge svg{width:20px;height:20px}
+.drawer-foot{margin-top:auto;border-top:1px solid var(--line);padding-top:14px;text-align:center;font-size:12px;color:var(--muted)}
+.drawer-foot b{color:var(--fg);font-weight:700}
 
-.box { background: var(--surface); border: 1px solid var(--line); padding: 16px; border-radius: 16px; }
-.tag { display: inline-block; font-size: 10px; font-weight: 700; text-transform: uppercase; padding: 3px 8px; border-radius: 99px; background: var(--ungu); color: #fff; margin-bottom: 6px; }
+/* Chips */
+.chip{display:inline-block;font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:99px;background:var(--raise);color:var(--accent2)}
 
-/* === 5. PIKET & ANGGOTA === */
-.piket-nav { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
-.btn-sm { padding: 7px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); font-weight: 700; cursor: pointer; font-family: inherit; }
-.btn-sm.aktif { background: var(--ungu); color: #fff; border: none; }
+/* Hero */
+.hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(135deg,var(--h1) 0%,var(--h2) 55%,var(--h3) 100%);padding-block:40px 52px}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at 12% 18%,rgba(255,214,102,.38),transparent 38%),radial-gradient(circle at 90% 85%,rgba(34,211,238,.34),transparent 42%)}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:38px 38px;
+  -webkit-mask-image:linear-gradient(180deg,#000,transparent 90%);mask-image:linear-gradient(180deg,#000,transparent 90%)}
+.hero-grid{position:relative;z-index:1;display:grid;gap:28px}
+@media (min-width:900px){.hero{padding-block:58px 70px}.hero-grid{grid-template-columns:1.1fr .9fr;align-items:start;gap:48px}}
+.hero-copy{min-width:0}
+.hero .chip{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.32)}
 
-.search-box { width: 100%; max-width: 340px; padding: 10px 14px; border-radius: 12px; border: 1.5px solid var(--line); font-family: inherit; margin-bottom: 14px; }
-.members { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-@media(min-width: 750px) { .members { grid-template-columns: repeat(4, 1fr); } }
-.mem { background: var(--surface); border: 1px solid var(--line); padding: 12px; border-radius: 14px; text-align: left; cursor: pointer; font-family: inherit; }
-.mem.pengurus { background: linear-gradient(135deg, #7c3aed, #4c1d95); color: #fff; border: none; }
-.mem.dev { background: linear-gradient(135deg, #059669, #064e3b); color: #fff; border: none; }
-.mem-av { width: 42px; height: 42px; border-radius: 12px; background: rgba(124,58,237,.15); display: grid; place-items: center; font-weight: 800; margin-bottom: 8px; overflow: hidden; }
-.mem-av img { width: 100%; height: 100%; object-fit: cover; }
+.hero-head{display:flex;align-items:center;gap:18px;margin-top:20px}
+.hero-emblem{width:84px;height:84px;border-radius:22px;overflow:hidden;flex:none;background:#1e3a8a;border:2px solid rgba(255,255,255,.4);box-shadow:0 16px 36px -10px rgba(15,8,45,.55);display:grid;place-items:center}
+.hero-emblem img{width:100%;height:100%;object-fit:cover;display:block}
+@media (min-width:640px){.hero-emblem{width:104px;height:104px;border-radius:26px}}
+.hero-titles{min-width:0}
+.hero-kls{display:block;font-family:var(--font-mono);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#fde047;margin-bottom:4px}
+.hero h1{font-weight:900;font-size:clamp(32px,5.8vw,58px);letter-spacing:-.03em;line-height:1;text-shadow:0 8px 28px rgba(18,8,52,.35)}
+.hero-tag{margin-top:6px;font-size:14px;font-weight:600;opacity:.92}
 
-/* === 6. UANG KAS === */
-.kas-card { background: var(--hijau); color: #fff; padding: 20px; border-radius: 18px; margin-bottom: 14px; }
-.tx-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: var(--raise); border-radius: 10px; margin-bottom: 8px; font-size: 13px; }
-.in { color: var(--hijau); font-weight: 700; }
-.out { color: var(--pink); font-weight: 700; }
-.badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-.kbadge { font-size: 11px; padding: 4px 10px; border-radius: 99px; border: 1px solid var(--line); background: var(--surface); }
-.kbadge.lunas { color: var(--hijau); border-color: var(--hijau); }
-.kbadge.belum { color: var(--pink); border-color: var(--pink); }
+/* Aktivitas & Sorotan Glass Box */
+.hero-board{margin-top:20px;padding:16px;border-radius:20px;background:rgba(16,10,38,.32);border:1px solid rgba(255,255,255,.26);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);display:grid;gap:10px;box-shadow:0 18px 40px -16px rgba(12,6,34,.5)}
+.hb-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.15)}
+.hb-head b{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#fde047}
+.hb-head span{font-family:var(--font-mono);font-size:11px;opacity:.85}
+.hb-item{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.16);font-size:13px;line-height:1.45}
+.hb-item.bday{background:linear-gradient(135deg,rgba(250,204,21,.24),rgba(244,63,94,.22));border-color:rgba(253,224,71,.45)}
+.hb-badge{flex:none;font-family:var(--font-mono);font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;border-radius:99px;background:rgba(255,255,255,.22);color:#fff;margin-top:1px}
+.hb-item.bday .hb-badge{background:#fde047;color:#1e1b4b}
+.hb-item.warn .hb-badge{background:#fb7185;color:#fff}
+.hb-item.info .hb-badge{background:#38bdf8;color:#0f172a}
+.hb-text{min-width:0;flex:1}
+.hb-text strong{font-weight:700;color:#fff}
 
-/* === 7. MODAL POPUP & MENU BAWAH === */
-dialog { border: none; border-radius: 20px; padding: 22px; max-width: 400px; width: 90%; margin: auto; }
-dialog::backdrop { background: rgba(0,0,0,.6); }
-.bottom-nav { position: fixed; bottom: 10px; left: 12px; right: 12px; background: rgba(255,255,255,.92); backdrop-filter: blur(12px); border: 1px solid var(--line); border-radius: 18px; display: flex; justify-content: space-around; padding: 10px; z-index: 30; font-size: 11px; font-weight: 700; box-shadow: 0 8px 24px rgba(0,0,0,.15); }
-@media(min-width: 701px) { .bottom-nav { display: none; } }
+.motto{margin-top:16px;font-size:14px;font-weight:500;max-width:48ch;line-height:1.55;opacity:.92}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0;padding:0;list-style:none}
+.facts li{display:grid;gap:2px;padding:9px 15px;border-radius:14px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(6px)}
+.facts .k{font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.facts .v{font-weight:700;font-size:13px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:14px;font:700 14px var(--font-body);text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.light{background:#fff;color:#4c1d95}
+.btn.line{border-color:rgba(255,255,255,.65);color:#fff;background:rgba(255,255,255,.1)}
+.btn.ghost{background:var(--surface);border-color:var(--line);color:var(--fg)}
+
+/* Today Card (Informasi Kelas) */
+.today{background:var(--surface);color:var(--fg);border-radius:24px;padding:22px;min-width:0;box-shadow:0 28px 56px -22px rgba(20,8,60,.55);border:1px solid var(--line)}
+.today-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.today-lbl{font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.today h2{font-size:22px;font-weight:800;letter-spacing:-.015em;line-height:1.25}
+.status{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:13px;font-weight:600;color:var(--muted)}
+.dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--muted)}
+.status.on{color:var(--fg)}
+.status.on .dot{background:var(--ok);animation:pulse 2s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ok) 65%,transparent)}100%{box-shadow:0 0 0 10px transparent}}
+.today .rows{margin-top:14px}
+.kv{display:grid;gap:10px;margin:14px 0 0;padding:14px;border-radius:16px;background:var(--raise)}
+.kv dt{font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.kv dd{margin:2px 0 0;font-size:13px;font-weight:600;line-height:1.4}
+
+/* Ticker */
+.ticker{background:var(--strip-bg);color:var(--strip-fg);overflow:hidden;white-space:nowrap}
+.tick-track{display:flex;width:max-content;animation:tick 45s linear infinite}
+.ticker:hover .tick-track{animation-play-state:paused}
+.tick-group{display:flex;align-items:center}
+.tick-item{display:inline-flex;align-items:center;gap:12px;padding:12px 28px;font-weight:600;font-size:13px}
+.tick-item b{font-family:var(--font-mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:99px;background:linear-gradient(135deg,var(--h1),var(--h3));color:#fff}
+.tick-item::after{content:"\2726";color:var(--h1);margin-left:16px}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* Stat Tiles */
+.stats{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));padding-block:28px 8px}
+@media (min-width:900px){.stats{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;padding-block:36px 8px}}
+.tile{border-radius:20px;padding:18px;color:#fff;min-width:0;text-decoration:none;display:block;transition:transform .15s}
+.tile:hover{transform:translateY(-2px)}
+.tile:nth-child(1){background:linear-gradient(135deg,#e11d48,#9f1239)}
+.tile:nth-child(2){background:linear-gradient(135deg,#7c3aed,#4c1d95)}
+.tile:nth-child(3){background:linear-gradient(135deg,#059669,#065f46)}
+.tile:nth-child(4){background:linear-gradient(135deg,#2563eb,#1e3a8a)}
+.tile:nth-child(5){background:linear-gradient(135deg,#ea580c,#9a3412)}
+.tile .k{font-family:var(--font-mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;opacity:.92}
+.tile .v{font-size:clamp(22px,3.6vw,32px);font-weight:800;letter-spacing:-.02em;line-height:1.15;margin-top:6px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tile .s{font-size:12px;opacity:.92;margin-top:4px}
+
+/* Portal Links */
+.portal-grid{display:grid;gap:12px;grid-template-columns:1fr;padding-top:16px}
+@media (min-width:760px){.portal-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.portal-card{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:20px;background:var(--surface);border:1px solid var(--line);text-decoration:none;transition:transform .15s,border-color .15s}
+.portal-card:hover{transform:translateY(-2px);border-color:var(--accent2)}
+.portal-ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:#fff;flex:none}
+.portal-ico svg{width:22px;height:22px}
+.portal-card strong{display:block;font-size:15px;font-weight:800}
+.portal-card span{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+
+/* Sections */
+.sec{padding-block:56px;scroll-margin-top:calc(var(--bar-h) + env(safe-area-inset-top,0px))}
+.sec.alt{background:var(--bg2)}
+.sec-head{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-bottom:24px}
+.sec h2{font-size:clamp(28px,5vw,44px);font-weight:900;letter-spacing:-.03em;line-height:1.08}
+.note{font-size:13px;color:var(--muted);margin-top:16px}
+
+/* Pengumuman */
+.ann{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+@media (min-width:760px){.ann{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ann>li{display:grid;grid-template-columns:68px minmax(0,1fr);gap:16px;padding:16px;border-radius:20px;background:var(--surface);border:1px solid var(--line)}
+.ann>li.old{opacity:.72}
+.when{display:grid;align-content:start;justify-items:center;text-align:center;border-radius:14px;padding:10px 4px;color:#fff;background:var(--tc,var(--muted));font-family:var(--font-mono);line-height:1.1}
+.when .d{font-size:24px;font-weight:700}
+.when .b{font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+.when .rel{margin-top:6px;font-size:10px;font-weight:700;padding:2px 6px;border-radius:99px;background:rgba(255,255,255,.25)}
+.ann h3{font-size:16px;font-weight:700;margin-top:8px;line-height:1.35}
+.ann p{color:var(--muted);font-size:14px;margin-top:4px}
+.ann ul{margin:6px 0 0;padding-left:18px;color:var(--muted);font-size:14px;display:grid;gap:3px}
+.pill{display:inline-block;font-family:var(--font-mono);font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px;text-transform:uppercase;letter-spacing:.05em;color:#fff;background:var(--tc,var(--muted))}
+.ann>li[data-tag="ujian"],.ann>li[data-tag="ulangan"]{--tc:#e11d48}
+.ann>li[data-tag="tugas"]{--tc:#b45309}
+.ann>li[data-tag="aturan"]{--tc:#7c3aed}
+.ann>li[data-tag="info"]{--tc:#2563eb}
+
+/* Schedule Rows */
+.rows{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.rows li{display:grid;gap:0 12px;grid-template-columns:96px minmax(0,1fr);grid-template-areas:"t m" "t g";align-items:baseline;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--s) 15%,var(--surface))}
+.rows .t{grid-area:t;font-family:var(--font-mono);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.rows .m{grid-area:m;font-weight:700;font-size:14px;line-height:1.35}
+.rows .m::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--s);margin-right:8px}
+.rows .g{grid-area:g;font-size:12px;color:var(--muted);padding-left:17px}
+.rows li.rest{background:transparent;border:1px dashed var(--line)}
+.rows li.rest .m{font-weight:500;color:var(--muted)}
+.rows li.rest .m::before{display:none}
+.rows li.past{opacity:.48}
+.rows li.live{box-shadow:0 0 0 2px var(--c,var(--accent))}
+.rows li.live .t{color:var(--c,var(--accent));font-weight:700}
+.rows.col li{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "m" "g"}
+
+/* Jadwal & Seragam */
+.seg{display:inline-flex;gap:4px;padding:4px;border-radius:99px;background:var(--surface);border:1px solid var(--line);margin-bottom:22px}
+.seg button{font:700 14px var(--font-body);padding:9px 20px;border-radius:99px;border:0;background:transparent;color:var(--muted);cursor:pointer;transition:all .15s}
+.seg button[aria-pressed="true"]{background:linear-gradient(135deg,var(--h1),var(--h3));color:#fff}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:14px}
+.tab{font:700 14px var(--font-body);padding:9px 18px;border-radius:99px;border:2px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer;white-space:nowrap}
+.tab[aria-selected="true"]{background:var(--c);border-color:var(--c);color:#fff}
+.today-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-left:8px;vertical-align:middle}
+.board{display:none}
+@media (min-width:900px){
+  .tabs-wrap{display:none}
+  .board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:start}
+}
+.exam{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));align-items:start}
+.bd{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;min-width:0}
+.bd.me{box-shadow:0 0 0 3px var(--c),0 20px 40px -20px var(--c)}
+.bd.selesai{opacity:.65}
+.bd h3{background:var(--c);color:#fff;padding:13px 16px;font-size:15px;font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.bd h3 small{font-family:var(--font-mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.25);padding:2px 8px;border-radius:99px;white-space:nowrap}
+.bd-uni{margin:8px 8px 0;padding:10px 12px;border-radius:12px;background:var(--raise);border:1px solid var(--line);font-size:12px;line-height:1.45;color:var(--fg)}
+.bd-uni b{display:block;font-family:var(--font-mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--accent2);margin-bottom:2px}
+.bd .rows{padding:8px}
+
+/* Piket */
+.piket-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px;padding:14px 16px;border-radius:20px;background:var(--surface);border:1px solid var(--line)}
+.piket-nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.piket-week{font-family:var(--font-mono);font-size:13px;font-weight:700;padding:8px 14px;border-radius:12px;background:var(--raise);color:var(--fg)}
+.btn-sm{font:700 13px var(--font-body);padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;transition:transform .12s,background .12s}
+.btn-sm:hover{background:var(--raise)}
+.btn-sm.primary{background:linear-gradient(135deg,var(--h1),var(--h3));color:#fff;border-color:transparent}
+.piket{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));align-items:start}
+.pk{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;min-width:0}
+.pk.me{box-shadow:0 0 0 3px var(--c),0 20px 40px -20px var(--c)}
+.pk h3{background:var(--c);color:#fff;padding:12px 16px;font-size:16px;font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pk h3 small{font-family:var(--font-mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.25);padding:2px 8px;border-radius:99px}
+.pk-body{padding:14px;display:grid;gap:14px}
+.grp .gl{display:block;font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.grp ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.grp li{padding:5px 12px;border-radius:99px;background:var(--raise);font-size:13px;font-weight:600;cursor:pointer;transition:background .15s,color .15s}
+.grp li:hover{background:var(--line)}
+.grp li.hl{background:linear-gradient(135deg,var(--h1),var(--h3));color:#fff}
+
+/* Struktur Kelas */
+.org-grid{display:grid;gap:12px;grid-template-columns:1fr;margin-bottom:44px}
+@media (min-width:640px){.org-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:960px){.org-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.org-card{display:flex;align-items:center;gap:14px;text-align:left;width:100%;padding:16px;border-radius:20px;background:var(--surface);border:1px solid var(--line);color:var(--fg);font:inherit;cursor:pointer;transition:transform .15s,box-shadow .15s,border-color .15s}
+.org-card:hover{transform:translateY(-2px);border-color:var(--accent2);box-shadow:0 14px 28px -16px var(--accent2)}
+.org-card.wali{background:linear-gradient(135deg,#7c3aed,#4c1d95);color:#fff;border-color:transparent}
+.org-av{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-weight:800;font-size:18px;color:#fff;flex:none;overflow:hidden}
+.org-av img{width:100%;height:100%;object-fit:cover;display:block}
+.org-info{min-width:0;flex:1}
+.org-role-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:3px}
+.org-role{font-family:var(--font-mono);font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent2)}
+.org-card.wali .org-role{color:#fde047}
+.org-kode{font-family:var(--font-mono);font-size:10px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--raise);color:var(--muted)}
+.org-card.wali .org-kode{background:rgba(255,255,255,.2);color:#fff}
+.org-name{display:block;font-weight:800;font-size:15px;line-height:1.3;overflow-wrap:anywhere}
+.org-sub{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.org-card.wali .org-sub{color:rgba(255,255,255,.88)}
+
+/* Anggota Kelas */
+.tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;margin-bottom:22px}
+.field{display:flex;align-items:center;gap:10px;background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:0 14px;width:100%;max-width:380px}
+.field:focus-within{border-color:var(--accent2)}
+.field svg{width:20px;height:20px;color:var(--muted);flex:none}
+.field input{flex:1;min-width:0;background:transparent;border:0;color:var(--fg);padding:12px 0;font:inherit;font-size:15px;outline:none}
+.field input::placeholder{color:var(--muted)}
+.filter-pills{display:flex;gap:6px}
+.fpill{font:700 13px var(--font-body);padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
+.fpill[aria-pressed="true"]{background:linear-gradient(135deg,var(--h1),var(--h3));color:#fff;border-color:transparent}
+
+.members{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:640px){.members{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:960px){.members{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}}
+.mem{display:grid;gap:12px;align-content:start;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px;cursor:pointer;color:var(--fg);font:inherit;min-width:0;transition:transform .15s,box-shadow .15s}
+.mem:hover{transform:translateY(-3px);box-shadow:0 16px 30px -18px var(--accent2)}
+.mem.star{color:#fff;border-color:transparent;background:linear-gradient(135deg,#7c3aed,#4c1d95)}
+.mem.dev{color:#fff;border-color:rgba(52,211,153,.5);background:linear-gradient(135deg,#059669,#064e3b);box-shadow:0 12px 28px -12px rgba(5,150,105,.55)}
+.mem-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.av{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:17px;overflow:hidden;flex:none}
+.av img{width:100%;height:100%;object-fit:cover;display:block}
+.mem.star .av,.mem.dev .av{background:rgba(255,255,255,.22)!important}
+.abs-tag{font-family:var(--font-mono);font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--raise);color:var(--muted)}
+.mem.star .abs-tag,.mem.dev .abs-tag{background:rgba(255,255,255,.2);color:#fff}
+.mem .n{display:block;font-weight:700;font-size:14px;line-height:1.35;overflow-wrap:anywhere}
+.mem .r{display:block;font-family:var(--font-mono);font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-top:4px;line-height:1.35}
+.mem.star .r{color:#fde047}
+.mem.dev .r{color:#6ee7b7;font-weight:700}
+.empty{color:var(--muted);padding:24px 0;grid-column:1/-1}
+
+/* Uang Kas */
+.kas-top{display:grid;gap:12px;grid-template-columns:1fr;margin-bottom:24px}
+@media (min-width:760px){.kas-top{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.kas-card{padding:20px;border-radius:20px;background:var(--surface);border:1px solid var(--line)}
+.kas-card.main{background:linear-gradient(135deg,#059669,#064e3b);color:#fff;border-color:transparent}
+.kas-card .kl{font-family:var(--font-mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;opacity:.85}
+.kas-card .kv2{font-size:28px;font-weight:900;margin-top:6px;letter-spacing:-.02em}
+.kas-card .ks{font-size:12px;opacity:.85;margin-top:4px}
+
+.kas-box{padding:20px;border-radius:20px;background:var(--surface);border:1px solid var(--line);margin-bottom:20px}
+.kas-box-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.kas-box-head h3{font-size:18px;font-weight:800}
+.tx-list{display:grid;gap:10px}
+.tx-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 16px;border-radius:16px;background:var(--raise);border:1px solid var(--line)}
+.tx-row b{display:block;font-size:14px;font-weight:700}
+.tx-row small{display:block;font-family:var(--font-mono);font-size:11px;color:var(--muted);margin-top:3px}
+.tx-amt{font-family:var(--font-mono);font-weight:800;font-size:14px;white-space:nowrap}
+.tx-amt.in{color:var(--ok)}
+.tx-amt.out{color:var(--accent)}
+
+.need-grid{display:grid;gap:10px;grid-template-columns:1fr}
+@media (min-width:760px){.need-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.need-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-radius:16px;background:var(--raise);border:1px solid var(--line)}
+.need-item b{display:block;font-size:14px;font-weight:700}
+.need-item small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.need-right{text-align:right;flex:none}
+.need-price{display:block;font-family:var(--font-mono);font-weight:700;font-size:13px;color:var(--accent2)}
+.need-st{display:inline-block;margin-top:4px;font-family:var(--font-mono);font-size:10px;font-weight:700;text-transform:uppercase;padding:2px 8px;border-radius:99px}
+.need-st.prio{background:rgba(225,29,72,.16);color:var(--accent)}
+.need-st.plan{background:rgba(180,83,9,.18);color:var(--warn)}
+.need-st.done{background:rgba(4,120,87,.18);color:var(--ok)}
+
+.kas-badges{display:flex;flex-wrap:wrap;gap:6px}
+.kbadge{font-size:12px;font-weight:600;padding:5px 11px;border-radius:99px;background:var(--raise);border:1px solid var(--line)}
+.kbadge.lunas{border-color:color-mix(in srgb,var(--ok) 45%,transparent);color:var(--ok)}
+.kbadge.belum{border-color:color-mix(in srgb,var(--accent) 45%,transparent);color:var(--accent)}
+
+/* Galeri */
+.gal{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:760px){.gal{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.gal figure{margin:0;min-width:0;cursor:pointer}
+.gal figure:first-child{grid-column:span 2}
+.ph{position:relative;aspect-ratio:4/3;border-radius:20px;overflow:hidden;background:linear-gradient(135deg,hsl(var(--a) 85% 55%),hsl(var(--b) 80% 42%))}
+.gal figure:first-child .ph{aspect-ratio:16/9}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.gal figure:hover .ph img{transform:scale(1.03)}
+.placeholder-lbl{position:absolute;left:14px;bottom:12px;font-family:var(--font-mono);font-size:11px;color:#fff;opacity:.92}
+.featured-badge{position:absolute;top:12px;left:12px;z-index:2;font-family:var(--font-mono);font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:99px;background:rgba(15,10,35,.72);color:#fde047;backdrop-filter:blur(6px)}
+.gal figcaption{margin-top:10px}
+.gal figcaption b{display:block;font-weight:700;font-size:15px}
+.gal figcaption small{color:var(--muted);font-size:12px}
+
+/* Footer */
+footer{background:var(--strip-bg);color:var(--strip-fg);padding-block:44px calc(52px + var(--dock-h) + env(safe-area-inset-bottom,0px))}
+@media (min-width:900px){footer{padding-block:48px}}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px 40px}
+.foot h2{font-size:26px;font-weight:900;letter-spacing:-.02em}
+.foot p{opacity:.82;font-size:13px;margin-top:6px;max-width:56ch}
+.foot-actions{display:flex;flex-wrap:wrap;gap:10px}
+footer .btn{background:transparent;border-color:currentColor;color:inherit;padding:10px 18px}
+
+/* Floating Liquid Glass Bottom Dock */
+.dock{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:30;
+  background:color-mix(in srgb,var(--surface) 78%,transparent);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);
+  border:1px solid color-mix(in srgb,var(--line) 80%,rgba(255,255,255,.25));border-radius:24px;
+  box-shadow:0 16px 36px -8px rgba(10,6,28,.45),inset 0 1px 1px rgba(255,255,255,.2);
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px}
+.dock-liquid-pill{position:absolute;top:0;left:0;border-radius:18px;
+  background:linear-gradient(135deg,rgba(255,45,85,.88),rgba(124,58,237,.9));
+  box-shadow:0 8px 20px -4px rgba(225,29,72,.55),inset 0 1px 1px rgba(255,255,255,.45);
+  transition:transform .44s cubic-bezier(.34,1.56,.64,1),width .44s cubic-bezier(.34,1.56,.64,1);
+  will-change:transform,width;pointer-events:none;z-index:0}
+.dock a{position:relative;z-index:1;display:grid;justify-items:center;gap:3px;padding:7px 2px;border-radius:18px;text-decoration:none;color:var(--muted);font-size:11px;font-weight:700;transition:color .25s}
+.dock svg{width:21px;height:21px;transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+.dock a:hover svg{transform:translateY(-3px) scale(1.1)}
+.dock a[aria-current="true"]{color:#fff}
+.dock a[aria-current="true"] svg{transform:translateY(-2px) scale(1.12)}
+@media (min-width:900px){.dock{display:none}}
+
+/* Dialogs */
+dialog{border:1px solid var(--line);border-radius:24px;background:var(--surface);color:var(--fg);padding:0;width:min(440px,calc(100vw - 32px));box-shadow:0 32px 64px -20px rgba(0,0,0,.75)}
+dialog::backdrop{background:rgba(10,6,24,.75);backdrop-filter:blur(6px)}
+.dlg-in{padding:24px;display:grid;gap:16px}
+.dlg-top{display:flex;gap:16px;align-items:center}
+.dlg-top .av{width:64px;height:64px;font-size:22px;border-radius:18px}
+.dlg-top h3{font-size:20px;font-weight:800;line-height:1.25;margin-bottom:6px}
+.dlg-meta{display:grid;gap:6px;padding:14px;border-radius:16px;background:var(--raise);font-size:13px;color:var(--muted)}
+.dlg-meta b{color:var(--fg);font-weight:700}
+
+.dlg-alerts{display:grid;gap:8px}
+.alert-box{padding:12px 14px;border-radius:14px;font-size:13px;line-height:1.45;border:1px solid transparent}
+.alert-box small{display:block;font-family:var(--font-mono);font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}
+.alert-box.kas{background:rgba(225,29,72,.14);border-color:rgba(225,29,72,.4);color:var(--fg)}
+.alert-box.kas small{color:var(--accent)}
+.alert-box.tugas{background:rgba(180,83,9,.16);border-color:rgba(245,158,11,.4);color:var(--fg)}
+.alert-box.tugas small{color:var(--warn)}
+.alert-box.bday{background:rgba(124,58,237,.16);border-color:rgba(167,139,250,.45);color:var(--fg)}
+.alert-box.bday small{color:var(--accent2)}
+
+/* Lightbox */
+dialog.lightbox{width:min(860px,calc(100vw - 24px));background:transparent;border:0;box-shadow:none}
+.lb-wrap{background:var(--surface);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.lb-wrap img{width:100%;max-height:74vh;object-fit:contain;background:#0a0618;display:block}
+.lb-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px}
 </style>
 </head>
 <body>
 
-<header>
-  <div class="wrap nav">
+<header class="top">
+  <div class="wrap bar">
     <a class="brand" href="#beranda">
-      <img src="logo.jpg" alt="Logo" onerror="this.style.display='none'">
-      <span>SOCIONOMICS XI-4</span>
+      <div class="brand-logo" id="brandLogo"></div>
+      <div class="brand-txt">
+        <span class="brand-title" id="brandTitle">SOCIONOMICS</span>
+        <span class="brand-sub" id="brandSub">SMAN 4 Tasikmalaya · Kelas XI-4</span>
+      </div>
     </a>
-    <nav class="menu-links">
-      <a href="#beranda">Beranda</a>
-      <a href="#pengumuman">Pengumuman</a>
-      <a href="#jadwal">Jadwal</a>
-      <a href="#piket">Piket</a>
-      <a href="#anggota">Anggota</a>
-      <a href="#kas">Uang Kas</a>
+    <nav class="links" id="topLinks" aria-label="Menu utama">
+      <span class="links-pill" id="topPill" aria-hidden="true"></span>
     </nav>
+    <button class="icon-btn" id="menuBtn" aria-label="Buka menu samping" aria-controls="drawer" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
   </div>
 </header>
 
-<section class="hero" id="beranda">
-  <div class="wrap hero-box">
-    <div>
-      <span class="badge">SMA Negeri 4 Tasikmalaya · Tahun Ajaran 2026/2027</span>
-      <div class="hero-head">
-        <img src="logo.jpg" alt="Logo XI-4" onerror="this.style.display='none'">
-        <div>
-          <h1>SOCIONOMICS</h1>
-          <p>XI-4 Grow Together · Rise Forever</p>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Menu samping" inert>
+  <div style="display:flex;align-items:center;justify-content:space-between">
+    <span class="chip">Menu Kelas</span>
+    <button class="icon-btn" id="menuClose" aria-label="Tutup menu" style="margin-left:0">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+
+  <a class="drawer-profile" href="https://siaga.sman4-tsm.sch.id/" target="_blank" rel="noopener">
+    <div class="drawer-av">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M5 20c1.2-3.8 4-5.5 7-5.5s5.8 1.7 7 5.5"/></svg>
+    </div>
+    <div class="drawer-ptxt">
+      <small>Portal Akademik Sekolah</small>
+      <b>Login Sasti Patas</b>
+    </div>
+  </a>
+
+  <div class="drawer-group">
+    <span class="drawer-lbl">Halaman Utama</span>
+    <a class="drawer-item" href="#beranda" data-close>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+      <span>Beranda Utama</span>
+    </a>
+    <a class="drawer-item" href="#struktur" data-close>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/></svg>
+      <span>Struktur Organisasi</span>
+    </a>
+    <a class="drawer-item" href="#kas" data-close>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M7 15h4"/></svg>
+      <span>Uang Kas Kelas</span>
+    </a>
+    <a class="drawer-item" href="https://siaga.sman4-tsm.sch.id/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 7a4 4 0 1 1-7.8 1.3L3 12.5V16h3.5v-2.5H9V11l.7-.7A4 4 0 0 1 15 7z"/></svg>
+      <span>Login ke Sasti Patas</span>
+    </a>
+    <button class="drawer-item" type="button" id="openAboutBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+      <span>Tentang Web Kelas</span>
+    </button>
+  </div>
+
+  <div class="drawer-group">
+    <span class="drawer-lbl">Media Sosial</span>
+    <a class="drawer-ig" href="https://www.instagram.com/xi4.socionomics?utm_source=ig_web_button_share_sheet&dmpr=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener">
+      <div class="ig-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      </div>
+      <div>
+        <b style="display:block;font-size:14px">Instagram Kelas</b>
+        <span style="font-size:12px;color:var(--muted)">@xi4.socionomics</span>
+      </div>
+    </a>
+  </div>
+
+  <div class="drawer-foot">
+    Dibuat oleh: <b>Muhammad Kamal</b>
+  </div>
+</aside>
+
+<main>
+  <section class="hero" id="beranda">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="chip" id="schoolLine"></span>
+        <div class="hero-head">
+          <div class="hero-emblem" id="heroEmblem"></div>
+          <div class="hero-titles">
+            <span class="hero-kls">Website Resmi Kelas XI-4</span>
+            <h1 id="heroTitle">SOCIONOMICS</h1>
+            <p class="hero-tag" id="heroTag"></p>
+          </div>
+        </div>
+
+        <div class="hero-board" id="heroBoard"></div>
+
+        <p class="motto" id="motto"></p>
+        <ul class="facts" id="facts"></ul>
+        <div class="cta">
+          <a class="btn light" href="#jadwal">Lihat jadwal</a>
+          <a class="btn line" href="#kas">Cek uang kas</a>
+          <a class="btn line" href="https://siaga.sman4-tsm.sch.id/" target="_blank" rel="noopener">Login Sasti Patas</a>
         </div>
       </div>
-      <div class="sorotan">
-        <b>Sorotan & Catatan Kelas:</b>
-        <div class="sorotan-item">🎂 Selamat ulang tahun <b>Mugis Badrun Nizar</b>!</div>
-        <div class="sorotan-item">💰 Kas nunggak: <b>Agis (Rp48.000)</b>, <b>Mugis (Rp14.000)</b>, <b>Devid (Rp8.000)</b>. Hubungi <b>Mutia</b>.</div>
-        <div class="sorotan-item">📚 Tugas nunggak: Coding C++ & Cerpen B. Indo (<b>Mugis, Agis, Devid</b>).</div>
-      </div>
-      <div class="btns">
-        <a class="btn btn-putih" href="#jadwal">Lihat Jadwal</a>
-        <a class="btn btn-garis" href="#kas">Cek Uang Kas</a>
-        <a class="btn btn-garis" href="https://siaga.sman4-tsm.sch.id/" target="_blank">Login Sasti Patas</a>
-      </div>
+      <aside class="today" id="today" aria-label="Informasi Kelas Hari Ini"></aside>
     </div>
+  </section>
 
-    <div class="card-today" id="todayCard"></div>
-  </div>
-</section>
+  <div class="ticker" aria-label="Pengumuman berjalan"><div class="tick-track" id="tickTrack"></div></div>
 
-<div class="wrap stats">
-  <div class="stat"><b>45</b><span>Siswa XI-4</span></div>
-  <div class="stat"><b id="statSaldo">Rp0</b><span>Saldo Kas Kelas</span></div>
-  <div class="stat"><b>9 Orang</b><span>Piket per Hari</span></div>
-  <div class="stat"><b>Rp2.000</b><span>Kas / Minggu</span></div>
-</div>
-
-<section id="pengumuman">
   <div class="wrap">
-    <h2>📢 Pengumuman & Aturan</h2>
-    <div class="grid-2" id="annList"></div>
-  </div>
-</section>
-
-<section id="jadwal" style="background:var(--raise)">
-  <div class="wrap">
-    <h2>📅 Jadwal Pelajaran & Ujian ASAS</h2>
-    <div class="piket-nav">
-      <button class="btn-sm aktif" id="btnUjian" onclick="pilihMode('ujian')">Jadwal Ujian ASAS</button>
-      <button class="btn-sm" id="btnBiasa" onclick="pilihMode('biasa')">Pelajaran Biasa</button>
+    <div class="stats" id="stats"></div>
+    <div class="portal-grid">
+      <a class="portal-card" href="https://siaga.sman4-tsm.sch.id/" target="_blank" rel="noopener">
+        <div class="portal-ico" style="background:linear-gradient(135deg,#2563eb,#1d4ed8)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l9 4.5-9 4.5-9-4.5L12 3z"/><path d="M6 10.5v5.5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.5"/></svg>
+        </div>
+        <div>
+          <strong>Login Sasti Patas</strong>
+          <span>siaga.sman4-tsm.sch.id</span>
+        </div>
+      </a>
+      <a class="portal-card" href="https://www.instagram.com/xi4.socionomics?utm_source=ig_web_button_share_sheet&dmpr=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener">
+        <div class="portal-ico" style="background:linear-gradient(45deg,#f09433,#dc2743,#bc1888)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        </div>
+        <div>
+          <strong>Instagram @xi4.socionomics</strong>
+          <span>Dokumentasi & keseharian kelas</span>
+        </div>
+      </a>
+      <a class="portal-card" href="#kas">
+        <div class="portal-ico" style="background:linear-gradient(135deg,#059669,#047857)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M7 15h4"/></svg>
+        </div>
+        <div>
+          <strong>Laporan Uang Kas</strong>
+          <span>Dikelola oleh Mutia Muflihah</span>
+        </div>
+      </a>
     </div>
-    <div class="grid-3" id="jadwalGrid"></div>
   </div>
-</section>
 
-<section id="piket">
-  <div class="wrap">
-    <h2>🧹 Jadwal Piket Mingguan</h2>
-    <div class="piket-nav">
-      <button class="btn-sm" onclick="geserMinggu(-1)">← Minggu Lalu</button>
-      <span class="btn-sm" id="labelMinggu">Minggu Ini</span>
-      <button class="btn-sm" onclick="geserMinggu(1)">Minggu Depan →</button>
-      <button class="btn-sm aktif" onclick="acakPiket()">🎲 Acak Baru</button>
+  <section class="sec" id="pengumuman">
+    <div class="wrap">
+      <div class="sec-head"><span class="chip" id="annCount"></span><h2>Pengumuman</h2></div>
+      <ol class="ann" id="annList"></ol>
     </div>
-    <div class="grid-3" id="piketGrid"></div>
-  </div>
-</section>
+  </section>
 
-<section id="anggota" style="background:var(--raise)">
-  <div class="wrap">
-    <h2>👥 Struktur & 45 Anggota Kelas</h2>
-    <p style="font-size:13px;color:var(--muted);margin-bottom:12px">Wali Kelas: <b>Fahmi Muhammad, S.Pd.</b> · KM: <b>Sunny</b> · Bendahara: <b>Mutia Muflihah</b></p>
-    <input class="search-box" id="cariSiswa" type="search" placeholder="Cari nama atau nomor absen..." oninput="tampilSiswa()">
-    <div class="members" id="memberGrid"></div>
-  </div>
-</section>
-
-<section id="kas">
-  <div class="wrap">
-    <h2>💵 Uang Kas Kelas XI-4</h2>
-    <p style="font-size:13px;color:var(--muted);margin-bottom:14px">
-      Kas kelas sebesar <b>Rp2.000/minggu</b> dikelola oleh Pengelola Kas (<b>Mutia Muflihah</b>) bersama Bendahara Kelas untuk kebutuhan kebersihan, perlengkapan kelas, dan kegiatan bersama XI-4 Socionomics.
-    </p>
-    <div class="kas-card" id="kasHeader"></div>
-    <div class="grid-2">
-      <div class="box">
-        <h3 style="margin-bottom:10px">Riwayat Transaksi</h3>
-        <div id="txList"></div>
+  <section class="sec alt" id="jadwal">
+    <div class="wrap">
+      <div class="sec-head"><span class="chip" id="jadwalChip"></span><h2>Jadwal & Seragam</h2></div>
+      <div class="seg" role="group" aria-label="Pilih jadwal">
+        <button type="button" id="segUjian" aria-pressed="true">Ujian ASAS</button>
+        <button type="button" id="segBiasa" aria-pressed="false">Pelajaran biasa</button>
       </div>
-      <div class="box">
-        <h3 style="margin-bottom:10px">Kebutuhan & Belanja Kelas</h3>
-        <div id="needList"></div>
+      <div id="viewUjian">
+        <div class="exam" id="examGrid"></div>
+        <p class="note">Jam 06.30 sampai 07.00 dipakai sarapan MBG di kelas. Jam 07.00 semua siswa harus sudah siap ujian.</p>
+      </div>
+      <div id="viewBiasa" hidden>
+        <div class="tabs-wrap">
+          <div class="tabs" role="tablist" id="tabs" aria-label="Pilih hari"></div>
+          <div id="dayPanel" role="tabpanel"></div>
+        </div>
+        <div class="board" id="board"></div>
+        <p class="note">Jam pelajaran mengikuti tabel jadwal sekolah. Hari Jumat 1 JP hanya 40 menit.</p>
       </div>
     </div>
-    <div class="box" style="margin-top:14px">
-      <h3 style="margin-bottom:6px">Status Kas Minggu Ini (Rp2.000/minggu)</h3>
-      <div class="badges" id="statusKasSiswa"></div>
-    </div>
-  </div>
-</section>
+  </section>
 
-<footer style="background:#17102a;color:#fff;padding:30px 0;text-align:center;font-size:13px">
-  <div class="wrap">
-    <b>SOCIONOMICS · Kelas XI-4 SMAN 4 Tasikmalaya</b>
-    <p style="opacity:.75;margin-top:4px">Dibuat oleh Muhammad Kamal · Instagram: @xi4.socionomics</p>
+  <section class="sec" id="piket">
+    <div class="wrap">
+      <div class="sec-head"><span class="chip" id="piketChip"></span><h2>Jadwal piket</h2></div>
+      <div class="piket-bar">
+        <div class="piket-nav">
+          <button type="button" class="btn-sm" id="pkPrev">&larr; Minggu lalu</button>
+          <span class="piket-week" id="pkWeekLabel">Minggu ini</span>
+          <button type="button" class="btn-sm" id="pkNext">Minggu depan &rarr;</button>
+          <button type="button" class="btn-sm primary" id="pkShuffle">Acak baru</button>
+        </div>
+        <span style="font-size:12px;color:var(--muted)" id="pkHint">Klik nama siswa untuk menyorot jadwal piketnya</span>
+      </div>
+      <div class="piket" id="piketGrid"></div>
+      <p class="note">Jadwal piket otomatis bergilir secara acak setiap minggu dari 45 peserta didik sehingga tugas menyapu, buang sampah, dan mengepel merata.</p>
+    </div>
+  </section>
+
+  <section class="sec alt" id="anggota">
+    <div class="wrap">
+      <div id="struktur" style="scroll-margin-top:90px">
+        <div class="sec-head"><span class="chip">Pengurus Inti & Wali Kelas</span><h2>Struktur Kelas XI-4</h2></div>
+        <div class="org-grid" id="orgGrid"></div>
+      </div>
+
+      <div class="sec-head"><span class="chip" id="memCount"></span><h2>Anggota kelas</h2></div>
+      <div class="tools">
+        <label class="field" for="cari">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input id="cari" type="search" placeholder="Cari nama lengkap, panggilan, atau NIS" autocomplete="off">
+        </label>
+        <div class="filter-pills" role="group" aria-label="Filter jenis kelamin">
+          <button type="button" class="fpill" data-jk="ALL" aria-pressed="true">Semua (45)</button>
+          <button type="button" class="fpill" data-jk="L" aria-pressed="false">Laki-laki</button>
+          <button type="button" class="fpill" data-jk="P" aria-pressed="false">Perempuan</button>
+        </div>
+      </div>
+      <div class="members" id="members"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="kas">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="chip" id="kasChip">Kas Rp5.000 / minggu</span>
+        <h2>Uang Kas Kelas</h2>
+        <p style="font-size:14px;color:var(--muted)">Pengelola Kas Kelas: <b style="color:var(--fg)">MUTIA MUFLIHAH</b> (Bendahara XI-4)</p>
+      </div>
+      <div class="kas-top" id="kasSummary"></div>
+
+      <div class="kas-box">
+        <div class="kas-box-head">
+          <h3>Riwayat Pemasukan & Pengeluaran</h3>
+          <span class="chip" id="txCount"></span>
+        </div>
+        <div class="tx-list" id="txList"></div>
+      </div>
+
+      <div class="kas-box">
+        <div class="kas-box-head">
+          <h3>Kebutuhan & Rencana Belanja Kelas</h3>
+          <span class="chip" id="needCount"></span>
+        </div>
+        <div class="need-grid" id="needList"></div>
+      </div>
+
+      <div class="kas-box">
+        <div class="kas-box-head">
+          <h3>Status Kas Minggu Ini (45 Siswa)</h3>
+          <span class="chip" id="kasStatChip"></span>
+        </div>
+        <div class="kas-badges" id="kasStudentList"></div>
+      </div>
+      <p class="note">Setoran kas XI-4 sebesar Rp5.000/minggu diserahkan ke Bendahara (Mutia Muflihah).</p>
+    </div>
+  </section>
+
+  <section class="sec alt" id="galeri">
+    <div class="wrap">
+      <div class="sec-head"><span class="chip" id="galCount"></span><h2>Galeri</h2></div>
+      <div class="gal" id="galGrid"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <h2 id="footName"></h2>
+      <p id="footLine"></p>
+    </div>
+    <div class="foot-actions">
+      <a class="btn" href="https://siaga.sman4-tsm.sch.id/" target="_blank" rel="noopener">Login Sasti Patas</a>
+      <a class="btn" href="https://www.instagram.com/xi4.socionomics?utm_source=ig_web_button_share_sheet&dmpr=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener">Instagram</a>
+      <button class="btn" id="toTop" type="button">Kembali ke atas</button>
+    </div>
   </div>
 </footer>
 
-<nav class="bottom-nav">
-  <a href="#beranda">🏠 Beranda</a>
-  <a href="#jadwal">📅 Jadwal</a>
-  <a href="#piket">🧹 Piket</a>
-  <a href="#anggota">👥 Anggota</a>
-  <a href="#kas">💰 Kas</a>
+<nav class="dock" id="dock" aria-label="Menu cepat">
+  <span class="dock-liquid-pill" id="dockPill" aria-hidden="true"></span>
 </nav>
 
-<dialog id="modalSiswa"><div id="modalIsi"></div></dialog>
+<dialog id="dlg" aria-label="Profil anggota"><div class="dlg-in" id="dlgBody"></div></dialog>
+
+<dialog id="aboutDlg" aria-label="Tentang Web Kelas">
+  <div class="dlg-in">
+    <div class="dlg-top">
+      <div class="brand-logo" style="width:56px;height:56px;border-radius:16px" id="aboutLogo"></div>
+      <div>
+        <h3>Web Kelas XI-4 SOCIONOMICS</h3>
+        <span class="chip">SMA Negeri 4 Tasikmalaya</span>
+      </div>
+    </div>
+    <p style="font-size:14px;color:var(--muted);line-height:1.6">
+      Website resmi kelas <b>XI-4 Socionomics</b> (Tahun Ajaran 2026/2027) yang dirancang untuk memudahkan akses jadwal pelajaran, jadwal ujian ASAS, rotasi piket mingguan otomatis, struktur organisasi kelas, catatan uang kas, dan galeri kebersamaan.
+    </p>
+    <div class="dlg-meta">
+      <span>Wali Kelas: <b>Fahmi Muhammad, S.Pd.</b></span>
+      <span>Pengelola Kas: <b>Mutia Muflihah</b></span>
+      <span>Dibuat oleh: <b>Muhammad Kamal</b></span>
+    </div>
+    <button class="btn ghost" type="button" id="aboutClose">Tutup</button>
+  </div>
+</dialog>
+
+<dialog class="lightbox" id="lbDlg" aria-label="Pratinjau foto">
+  <div class="lb-wrap">
+    <img id="lbImg" src="" alt="">
+    <div class="lb-foot">
+      <div><b id="lbTitle" style="display:block;font-size:16px"></b><small id="lbSub" style="color:var(--muted)"></small></div>
+      <button class="btn ghost" type="button" id="lbClose">Tutup</button>
+    </div>
+  </div>
+</dialog>
 
 <script>
+(() => {
+'use strict';
+
 const HARI = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+const BULAN = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const WARNA_HARI = { 1:'#e11d48', 2:'#7c3aed', 3:'#2563eb', 4:'#ea580c', 5:'#047857' };
 
-const PENGUMUMAN = [
-  { tag: 'Ujian', judul: 'Asesmen Sumatif Akhir Semester (ASAS)', isi: '30 Nov – 8 Des 2026. Sarapan MBG 06.30–07.00, ujian mulai 07.00–10.00.' },
-  { tag: 'Aturan', judul: 'Aturan Kelas XI-4 Socionomics', isi: 'Datang tepat waktu, dokumentasi piket harian, angkat bangku sebelum pulang, siram tanaman.' },
-  { tag: 'Tugas', judul: 'Informatika: Materi Looping C++', isi: 'Catat materi, buat flowchart & coding C++ di kertas A4, kirim screenshot ke grup.' },
-  { tag: 'Ulangan', judul: 'PJOK: Tes Lari Estafet', isi: 'Persiapkan fisik untuk tes lari estafet pada pertemuan berikutnya.' }
-];
+function getJakartaTime() {
+  const parts = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Jakarta',
+    year: 'numeric', month: 'numeric', day: 'numeric',
+    hour: 'numeric', minute: 'numeric', hourCycle: 'h23'
+  }).formatToParts(new Date());
+  const val = (t) => +parts.find((x) => x.type === t).value;
+  const utc = Date.UTC(val('year'), val('month') - 1, val('day'));
+  return { utc, dow: new Date(utc).getUTCDay(), min: val('hour') * 60 + val('minute') };
+}
 
-const JADWAL_UJIAN = [
-  { hari: 'Senin, 30 Nov', mapel: ['07.00 Ekonomi (Bu Tini)', '08.30 Pend. Agama Islam (Pak Hendri)'] },
-  { hari: 'Selasa, 1 Des', mapel: ['07.00 PPKn (Bu Erma)', '08.30 Matematika (Bu Yuli)'] },
-  { hari: 'Rabu, 2 Des', mapel: ['07.00 B. Sunda (Pak Angga)', '08.30 B. Indonesia (Pak Asep)'] },
-  { hari: 'Kamis, 3 Des', mapel: ['07.00 PKWU (Bu Titin)', '08.30 B. Inggris (Bu Tika)'] },
-  { hari: 'Jumat, 4 Des', mapel: ['07.00 Sejarah (Bu Lia)', '08.30 B. Jerman (Bu Neneng)'] },
-  { hari: 'Senin, 7 Des', mapel: ['07.00 PJOK (Pak Fahmi)', '08.30 Informatika (Bu Azizah)'] },
-  { hari: 'Selasa, 8 Des', mapel: ['07.00 Sosiologi (Pak Agung)', '08.30 Seni Budaya (Bu Euis)'] }
-];
+let NOW = getJakartaTime();
+const toISO = (utc) => new Date(utc).toISOString().slice(0, 10);
+const parseISO = (s) => { const [y, m, d] = s.split('-').map(Number); return Date.UTC(y, m - 1, d); };
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+const tglPendek = (utc) => { const d = new Date(utc); return `${d.getUTCDate()} ${BULAN[d.getUTCMonth()].slice(0, 3)}`; };
+const tglPanjang = (utc) => { const d = new Date(utc); return `${d.getUTCDate()} ${BULAN[d.getUTCMonth()]}`; };
+const rupiah = (n) => 'Rp' + Number(n).toLocaleString('id-ID');
 
-const JADWAL_BIASA = {
-  1: { seragam: 'PSAS Lengkap', mapel: ['Upacara Bendera', 'Bahasa Indonesia', 'Sosiologi', 'Pend. Agama Islam', 'Bahasa Inggris'] },
-  2: { seragam: 'Batik', mapel: ['Pembiasaan Pagi', 'Sosiologi', 'PKWU', 'Seni Budaya', 'Informatika'] },
-  3: { seragam: 'Pramuka', mapel: ['Pembiasaan Pagi', 'Sejarah', 'Bahasa Jerman', 'PPKn', 'Ekonomi'] },
-  4: { seragam: 'Pangsi / Kebaya', mapel: ['Pembiasaan Pagi', 'Bahasa Sunda', 'BP/BK', 'Informatika', 'Bahasa Jerman'] },
-  5: { seragam: 'Busana Muslim', mapel: ['Pembiasaan Pagi', 'Ekonomi', 'PJOK', 'Matematika', 'Kewalikelasan'] }
-};
+const R = (t, mapel, guru = '', rutin = false) => ({ t, mapel, guru, rutin });
+const JP = (jp, mapel, guru = '', rutin = false) => ({ t: '', jp, mapel, guru, rutin });
+const IST = (t, label) => ({ t, mapel: label, guru: '', rest: true });
 
-const KAS_DATA = {
-  nominal: 2000,
-  pengelola: 'Mutia Muflihah',
-  belumBayar: [5, 21, 22],
-  transaksi: [
-    { tgl: '1 Des 2026', ket: 'Kas mingguan XI-4 (42 siswa × Rp2.000 via Mutia)', tipe: 'in', jml: 84000 },
-    { tgl: '28 Nov 2026', ket: 'Beli sapu ijuk, pel lantai & pengharum ruangan', tipe: 'out', jml: 45000 },
-    { tgl: '24 Nov 2026', ket: 'Kas mingguan XI-4 (43 siswa × Rp2.000)', tipe: 'in', jml: 86000 },
-    { tgl: '20 Nov 2026', ket: 'Fotokopi soal latihan & perlengkapan kelas', tipe: 'out', jml: 25000 },
-    { tgl: '17 Nov 2026', ket: 'Saldo awal & kas minggu pertama', tipe: 'in', jml: 90000 }
-  ],
-  kebutuhan: [
-    { item: 'Sapu ijuk baru (2 pcs) & pengki', harga: 45000, status: 'Prioritas' },
-    { item: 'Gorden jendela kelas XI-4', harga: 145000, status: 'Prioritas' },
-    { item: 'Galon air minum & tisu kelas', harga: 30000, status: 'Minggu ini' },
-    { item: 'Kain pel & cairan pembersih lantai', harga: 42000, status: 'Minggu ini' }
-  ]
+const G = {
+  azizah:'Azizah Nurul Rahmah, ST.', astri:'Astri Denaseptani, S.Pd.', hendri:'Hendri Kurniawan, S.Pd.', tika:'Tika Kadariyah, S.Pd.',
+  asep:'Asep Yudi Irawan, S.Pd.', agung:'Agung Firasat T.', titin:'Titin Sutartini, S.Pd.', euis:'Euis Riska Sari, S.Pd.',
+  lia:'Lia Herliany, S.Pd.', neneng:'Neneng Herlin S.', erma:'Erma Yunita, S.Sos.', tini:'Tini Sumartini, S.Pd.',
+  angga:'Angga Kusumah S.', fahmi:'Fahmi Muhammad, S.Pd.', yuli:'Yuliandini Rahayu, S.Pd.', nadir:'M. Nadirudin D.',
+  subaru:'Subaru Utama Olpado, S.Pd.', fauzi:'Fauzi Mohammad Caesar', fauzie:'Fauzie Rahadian, S.Kom.'
 };
 
 const SISWA = [
@@ -293,7 +788,7 @@ const SISWA = [
   { absen:2, nis:'10401', nama:'ASTARI PUTRI MARTIANI', panggilan:'Astari', jk:'P', peran:'Wakil Bendahara' },
   { absen:3, nis:'10256', nama:'AULIA AMALI', panggilan:'Aulia', jk:'P' },
   { absen:4, nis:'10355', nama:'DESWITA NAFISAH MUTMAINAH', panggilan:'Deswita', jk:'P' },
-  { absen:5, nis:'10113', nama:'DEVID RAIS EL HAKIEM', panggilan:'Devid', jk:'L', catatan:'Kas nunggak Rp8.000 (4 minggu)' },
+  { absen:5, nis:'10113', nama:'DEVID RAIS EL HAKIEM', panggilan:'Devid', jk:'L', kasNunggak:'Rp20.000 (4 minggu belum bayar kas)', tugasNunggak:'Remedial Informatika (Looping C++)' },
   { absen:6, nis:'10164', nama:'FAIZA ALYA NAZHIFA', panggilan:'Faiza', jk:'P' },
   { absen:7, nis:'10259', nama:'FARHAN FATHUN NASIR', panggilan:'Farhan', jk:'L' },
   { absen:8, nis:'10312', nama:'FASYA ALIA KIRANA', panggilan:'Fasya', jk:'P' },
@@ -303,15 +798,15 @@ const SISWA = [
   { absen:12, nis:'10413', nama:'INDIRA NAJMA FADILAH', panggilan:'Indira', jk:'P' },
   { absen:13, nis:'10465', nama:'INTAN MELANI', panggilan:'Intan', jk:'P' },
   { absen:14, nis:'10118', nama:'IRENA DEWI APRILIANTY', panggilan:'Irena', jk:'P' },
-  { absen:15, nis:'10073', nama:'JIHAN FAUZIAH', panggilan:'Jihan', jk:'P' },
+  { absen:15, nis:'10073', nama:'JIHAN FAUZIAH', panggilan:'Jihan F.', jk:'P' },
   { absen:16, nis:'10218', nama:'JOVITA INDAH KAMILA', panggilan:'Jovita', jk:'P' },
   { absen:17, nis:'10414', nama:'KANIA TRI LESTARI', panggilan:'Kania', jk:'P' },
   { absen:18, nis:'10121', nama:'KAYLA FAIHA RANJANI', panggilan:'Kayla', jk:'P' },
   { absen:19, nis:'10319', nama:'KEYLA MANIKA ROSADI', panggilan:'Keyla', jk:'P', peran:'Wakil Sekretaris' },
   { absen:20, nis:'10368', nama:'MEGA NURAPRILIYA SUTRISNO', panggilan:'Mega', jk:'P' },
-  { absen:21, nis:'10126', nama:'MUGIS BADRUN NIZAR', panggilan:'Mugis', jk:'L', peran:'Seksi Keamanan', catatan:'Ulang tahun ke-17! Kas nunggak Rp14.000' },
-  { absen:22, nis:'10472', nama:'MUHAMMAD AGIS', panggilan:'Agis', jk:'L', catatan:'Kas nunggak Rp48.000 — hubungi Mutia' },
-  { absen:23, nis:'10030', nama:'MUHAMMAD KAMAL FASHA YULISTIONO', panggilan:'Kamal', jk:'L', peran:'Web Developer', dev:true, foto:'Kagari Mimi.jpe' },
+  { absen:21, nis:'10126', nama:'MUGIS BADRUN NIZAR', panggilan:'Mugis', jk:'L', peran:'Seksi Keamanan', ulangTahun:'Selamat Ulang Tahun ke-17! Semoga panjang umur & sehat selalu.', kasNunggak:'Rp35.000 (7 minggu kas nunggak)', tugasNunggak:'Remedial Matematika & Tugas Cerpen B. Indonesia' },
+  { absen:22, nis:'10472', nama:'MUHAMMAD AGIS', panggilan:'Agis', jk:'L', kasNunggak:'Uang kas menumpuk Rp120.000 (akumulasi tunggakan kas kelas — hubungi Mutia)', tugasNunggak:'Tugas Bahasa Indonesia (Analisis Cerpen Part 2) & LKPD Sosiologi' },
+  { absen:23, nis:'10030', nama:'MUHAMMAD KAMAL FASHA YULISTIONO', panggilan:'Kamal', jk:'L', peran:'Super Admin · Web Developer', dev:true, foto:'Kagari Mimi.jpe' },
   { absen:24, nis:'10228', nama:'MUTIA MUFLIHAH', panggilan:'Mutia', jk:'P', peran:'Bendahara & Pengelola Kas' },
   { absen:25, nis:'10330', nama:'NEYSHA RAYA AGUSTINA', panggilan:'Neysha', jk:'P' },
   { absen:26, nis:'10331', nama:'NINA HERLINA', panggilan:'Nina', jk:'P' },
@@ -336,154 +831,846 @@ const SISWA = [
   { absen:45, nis:'10394', nama:'ZIYAD JAHAURY NURDIN', panggilan:'Ziyad', jk:'L', peran:'Wakil Ketua Murid' }
 ];
 
-const rp = (angka) => 'Rp' + angka.toLocaleString('id-ID');
-let offsetMinggu = 0;
-let seedAcak = 1;
+const DATA = {
+  kelas: {
+    kode: 'XI-4',
+    julukan: 'SOCIONOMICS',
+    tagline: 'XI-4 Grow Together · Rise Forever',
+    nama: 'SMAN 4 Tasikmalaya',
+    sekolah: 'SMA Negeri 4 Tasikmalaya',
+    tahun: '2026/2027',
+    semester: 'Semester 1',
+    wali: G.fahmi,
+    motto: 'Website resmi kelas XI-4 Socionomics: jadwal pelajaran, piket acak mingguan, struktur kelas, uang kas, dan galeri bersama.',
+    logoCandidates: ['762432869_18076748618364491_7060056330628535392_n.jpg', 'logo.jpg', 'logo.png']
+  },
+  infoDepan: [
+    { tipe:'bday', badge:'Ulang Tahun', teks:'Selamat ulang tahun <strong>Mugis Badrun Nizar</strong>! Semoga panjang umur, sehat selalu, dan makin sukses di XI-4.' },
+    { tipe:'info', badge:'Info Remedial', teks:'Remedial Matematika (Bu Yuli) & Informatika (Bu Azizah) dikumpulkan maksimal Jumat pukul 14.00.' },
+    { tipe:'warn', badge:'Kas Nunggak', teks:'Tunggakan kas tercatat pada <strong>Agis (Rp120.000)</strong>, <strong>Mugis (Rp35.000)</strong>, dan <strong>Devid (Rp20.000)</strong>. Segera konfirmasi ke <strong>Mutia</strong>.' },
+    { tipe:'warn', badge:'Tugas Nunggak', teks:'Belum kumpul tugas Coding C++ Informatika & Analisis Cerpen B. Indonesia: <strong>Mugis, Agis, Devid</strong>.' }
+  ],
+  struktur: [
+    { jabatan:'Wali Kelas', kode:'WL', nama:G.fahmi, ket:'Guru PJOK & Pembina Kelas XI-4', wali:true },
+    { jabatan:'Ketua Murid (KM)', kode:'KM', nama:'SUNNY AL-FAIRUZ PRATONO', ket:'Koordinator Utama Kelas XI-4', absen:37 },
+    { jabatan:'Wakil Ketua Murid', kode:'WKM', nama:'ZIYAD JAHAURY NURDIN', ket:'Pendamping Ketua Murid', absen:45 },
+    { jabatan:'Bendahara', kode:'BEN', nama:'MUTIA MUFLIHAH', ket:'Bendahara & Pengelola Uang Kas XI-4', absen:24 },
+    { jabatan:'Wakil Bendahara', kode:'WBEN', nama:'ASTARI PUTRI MARTIANI', ket:'Pendamping Pencatatan Keuangan', absen:2 },
+    { jabatan:'Sekretaris', kode:'SEK', nama:'AISYAH ARINAL HAQ', ket:'Administrasi & Presensi Kelas', absen:1 },
+    { jabatan:'Wakil Sekretaris', kode:'WSEK', nama:'KEYLA MANIKA ROSADI', ket:'Jurnal & Dokumentasi Harian', absen:19 },
+    { jabatan:'Seksi Keamanan', kode:'KEAM', nama:'MUGIS & GIBRAN', ket:'Mugis Badrun Nizar & Gibran El Fikri', absen:21 },
+    { jabatan:'Seksi Kebersihan', kode:'KEBR', nama:'RAHMANIA & ICHA', ket:'Rahmania Naufa H. & Icha Nuraeni', absen:29 },
+    { jabatan:'Seksi Keagamaan', kode:'AGAM', nama:'AISYAH ARINAL HAQ', ket:'Koordinator Kegiatan Keagamaan', absen:1 }
+  ],
+  pengumuman: [
+    { tgl:'2026-11-30', sampai:'2026-12-08', tag:'ujian', judul:'Asesmen Sumatif Akhir Semester (ASAS)', isi:['Jam 06.30 sampai 07.00 sarapan MBG di kelas.','Jam 07.00 semua siswa sudah siap ujian.','Sesi ujian berakhir pukul 10.00.'] },
+    { tgl:null, tag:'aturan', judul:'Aturan kelas XI-4 Socionomics', isi:['Datang tepat waktu sebelum bel masuk berbunyi.','Dokumentasikan setiap piket harian beserta anggota regunya.','Angkat bangku masing-masing sebelum pulang sekolah.','Regu piket menyiram tanaman kelas setiap hari.'] },
+    { tgl:'2026-11-27', tag:'ulangan', judul:'PJOK: tes lari estafet', isi:'Tes lari estafet di pertemuan PJOK berikutnya.' },
+    { tgl:'2026-11-26', tag:'tugas', judul:'Informatika: materi looping', isi:['Mencatat materi looping.','Kerjakan algoritma, flowchart, dan coding C++ di kertas A4.','Screenshot hasil program C++ dikirim ke grup kelas.'] },
+    { tgl:'2026-11-26', tag:'tugas', judul:'Bahasa Jerman: angka, hari, dan bulan', isi:'Pelajari kembali kosakata angka, hari, dan bulan dalam bahasa Jerman.' },
+    { tgl:'2026-11-24', tag:'info', judul:'PKWU: penilaian kerajinan', isi:'Pertemuan terakhir penilaian praktik kerajinan.' },
+    { tgl:'2026-11-23', tag:'ulangan', judul:'Bahasa Indonesia: ulangan', isi:'Materi teks berita dan teks cerpen.' }
+  ],
+  jadwal: {
+    1: [R('06.30–08.00','Upacara bendera','Pembina upacara',true),R('08.00–09.30','Bahasa Indonesia',G.asep),IST('09.30–09.45','Istirahat 1'),R('09.45–11.15','Sosiologi',G.agung),IST('11.15–12.00','Istirahat 2'),R('12.00–13.30','Pend. Agama Islam',G.hendri),R('13.30–15.00','Bahasa Inggris',G.tika)],
+    2: [R('06.30–08.00','Pembiasaan Positif Pagi',G.nadir,true),R('08.00–09.30','Sosiologi',G.agung),IST('09.30–09.45','Istirahat 1'),R('09.45–11.15','PKWU',G.titin),IST('11.15–12.00','Istirahat 2'),R('12.00–13.30','Seni Budaya',G.euis),R('13.30–15.00','Informatika',G.azizah)],
+    3: [R('06.30–08.00','Pembiasaan Positif Pagi',G.subaru,true),R('08.00–09.30','Sejarah',G.lia),IST('09.30–09.45','Istirahat 1'),R('09.45–11.15','Bahasa dan Sastra Jerman',G.neneng),IST('11.15–12.00','Istirahat 2'),R('12.00–13.30','PPKn',G.erma),R('13.30–15.00','Ekonomi',G.tini)],
+    4: [R('06.30–08.00','Pembiasaan Positif Pagi',G.fauzi,true),R('08.00–09.30','Bahasa dan Sastra Sunda',G.angga),IST('09.30–09.45','Istirahat 1'),R('09.45–11.15','BP/BK',G.astri),IST('11.15–12.00','Istirahat 2'),R('12.00–13.30','Informatika',G.azizah),R('13.30–15.00','Bahasa dan Sastra Jerman',G.neneng)],
+    5: [JP('JP 1–2','Pembiasaan Positif Pagi',G.fauzie,true),JP('JP 3–4','Ekonomi',G.tini),{t:'',jp:'',mapel:'Istirahat 1',guru:'',rest:true},JP('JP 5–6','PJOK',G.fahmi),{t:'',jp:'',mapel:'Istirahat 2',guru:'',rest:true},JP('JP 7–8','Matematika',G.yuli),JP('JP 9–10','Kewalikelasan',G.fahmi)]
+  },
+  ujian: {
+    '2026-11-30': [['Ekonomi',G.tini],['Pend. Agama Islam',G.hendri]],
+    '2026-12-01': [['PPKn',G.erma],['Matematika',G.yuli]],
+    '2026-12-02': [['Bahasa dan Sastra Sunda',G.angga],['Bahasa Indonesia',G.asep]],
+    '2026-12-03': [['Prakarya dan Kewirausahaan',G.titin],['Bahasa Inggris',G.tika]],
+    '2026-12-04': [['Sejarah',G.lia],['Bahasa dan Sastra Jerman',G.neneng]],
+    '2026-12-07': [['Penjaskes',G.fahmi],['Informatika',G.azizah]],
+    '2026-12-08': [['Sosiologi',G.agung],['Seni Budaya',G.euis]]
+  },
+  seragam: {
+    1: 'PSAS lengkap (topi, dasi, dll), kaos kaki putih, sepatu dominan hitam',
+    2: 'Batik, kaos kaki putih, sepatu dominan hitam',
+    3: 'Pramuka, kaos kaki hitam, sepatu dominan hitam',
+    4: 'Pangsi atau kebaya, bawahan PSAS abu, kaos kaki putih, sepatu dominan hitam',
+    5: 'Busana muslim, bawahan PSAS, kaos kaki putih, sepatu dominan hitam'
+  },
+  kas: {
+    nominalPerMinggu: 5000,
+    pengelola: 'Mutia Muflihah',
+    transaksi: [
+      { tgl:'1 Desember 2026', ket:'Kas mingguan XI-4 (42 siswa lunas via Mutia)', tipe:'in', jumlah:210000 },
+      { tgl:'28 November 2026', ket:'Beli sapu ijuk, pel lantai & pengharum ruangan', tipe:'out', jumlah:65000 },
+      { tgl:'24 November 2026', ket:'Kas mingguan XI-4 (43 siswa lunas)', tipe:'in', jumlah:215000 },
+      { tgl:'20 November 2026', ket:'Fotokopi soal latihan & kebutuhan kelas', tipe:'out', jumlah:40000 },
+      { tgl:'17 November 2026', ket:'Saldo awal & kas XI-4 minggu pertama', tipe:'in', jumlah:225000 }
+    ],
+    kebutuhan: [
+      { item:'Sapu ijuk baru (2 pcs) & pengki', ket:'Sapu lama sudah patah untuk piket harian', estimasi:45000, status:'Prioritas', cls:'prio' },
+      { item:'Gorden jendela kelas XI-4', ket:'Mengganti gorden kelas agar lebih teduh & rapi', estimasi:145000, status:'Prioritas', cls:'prio' },
+      { item:'Galon air minum isi ulang & tisu kelas', ket:'Stok persediaan kelas', estimasi:30000, status:'Minggu ini', cls:'plan' },
+      { item:'Kain pel microfiber & cairan pembersih lantai', ket:'Untuk regu piket mengepel', estimasi:42000, status:'Minggu ini', cls:'plan' }
+    ],
+    belumBayarAbsen: [5, 21, 22]
+  },
+  galeri: [
+    { judul:'Foto Bersama Keluarga Besar XI-4', ket:'SOCIONOMICS · SMAN 4 Tasikmalaya', foto:'WhatsApp Image 2026-11-25 at 15.42.40.jpeg', featured:true },
+    { judul:'Logo Resmi SOCIONOMICS', ket:'XI-4 Grow Together · Rise Forever', foto:'762432869_18076748618364491_7060056330628535392_n.jpg' },
+    { judul:'Dokumentasi Piket Harian', ket:'Kebersihan kelas XI-4', foto:'' },
+    { judul:'Sarapan MBG di Kelas', ket:'Pagi sebelum mulai pelajaran', foto:'' },
+    { judul:'Suasana Ujian ASAS', ket:'30 November – 8 Desember 2026', foto:'' }
+  ]
+};
 
-function tampilHariIni() {
-  const hariIni = new Date().getDay();
-  const d = (hariIni >= 1 && hariIni <= 5) ? hariIni : 1;
-  const info = JADWAL_BIASA[d];
-  document.getElementById('todayCard').innerHTML = `
-    <span class="tag">Info Hari Sekolah (${HARI[d]})</span>
-    <h2>Jadwal & Seragam ${HARI[d]}</h2>
-    <ul class="list-jadwal">
-      ${info.mapel.map((m, i) => `<li><span>Jam ke-${i+1}</span><b>${m}</b></li>`).join('')}
-    </ul>
-    <div class="info-box">
-      <div>👕 <b>Seragam:</b> ${info.seragam}</div>
-      <div>💰 <b>Kas Mingguan:</b> Rp2.000 (ke Mutia Muflihah)</div>
-    </div>
-  `;
-}
+const TUGAS = [
+  ['sapu', 'Menyapu'],
+  ['sampah', 'Buang sampah dan kolong bangku'],
+  ['pel', 'Mengepel']
+];
 
-function tampilPengumuman() {
-  document.getElementById('annList').innerHTML = PENGUMUMAN.map(p => `
-    <div class="box">
-      <span class="tag">${p.tag}</span>
-      <h3>${p.judul}</h3>
-      <p style="font-size:13px;color:var(--muted);margin-top:4px">${p.isi}</p>
-    </div>
-  `).join('');
-}
+const $ = (id) => document.getElementById(id);
+const K = DATA.kelas;
+const UJIAN_KEYS = Object.keys(DATA.ujian).sort();
+const UJIAN_AKHIR = UJIAN_KEYS.length ? parseISO(UJIAN_KEYS[UJIAN_KEYS.length - 1]) : 0;
 
-function pilihMode(mode) {
-  document.getElementById('btnUjian').classList.toggle('aktif', mode === 'ujian');
-  document.getElementById('btnBiasa').classList.toggle('aktif', mode === 'biasa');
-  const grid = document.getElementById('jadwalGrid');
-  if (mode === 'ujian') {
-    grid.innerHTML = JADWAL_UJIAN.map(u => `
-      <div class="box">
-        <span class="tag">Ujian ASAS</span>
-        <h3 style="margin-bottom:8px">${u.hari}</h3>
-        ${u.mapel.map(m => `<p style="font-size:13px">• ${m}</p>`).join('')}
-      </div>
-    `).join('');
+/* Logo & Fallback Monogram */
+const LOGO_SVG = `<svg viewBox="0 0 120 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="120" fill="#1e3a8a"/><text x="60" y="54" text-anchor="middle" fill="#fff" font-family="Poppins,sans-serif" font-weight="900" font-size="30" letter-spacing="-1">XI·4</text><rect x="14" y="66" width="92" height="22" rx="11" fill="#facc15"/><text x="60" y="81" text-anchor="middle" fill="#0f172a" font-family="Poppins,sans-serif" font-weight="800" font-size="9.5" letter-spacing=".5">SOCIONOMICS</text></svg>`;
+
+function mountLogo(container) {
+  if (!container) return;
+  const list = K.logoCandidates || [];
+  let idx = 0;
+  const img = document.createElement('img');
+  img.alt = 'Logo SOCIONOMICS XI-4';
+  img.onerror = () => {
+    idx++;
+    if (idx < list.length) img.src = list[idx];
+    else container.innerHTML = LOGO_SVG;
+  };
+  if (list.length) {
+    img.src = list[0];
+    container.innerHTML = '';
+    container.appendChild(img);
   } else {
-    grid.innerHTML = [1,2,3,4,5].map(d => `
-      <div class="box">
-        <span class="tag">${JADWAL_BIASA[d].seragam}</span>
-        <h3 style="margin-bottom:8px">${HARI[d]}</h3>
-        ${JADWAL_BIASA[d].mapel.map(m => `<p style="font-size:13px">• ${m}</p>`).join('')}
-      </div>
-    `).join('');
+    container.innerHTML = LOGO_SVG;
   }
 }
 
-function tampilPiket() {
-  const label = offsetMinggu === 0 ? 'Minggu Ini' : (offsetMinggu > 0 ? `Minggu +${offsetMinggu}` : `Minggu ${offsetMinggu}`);
-  document.getElementById('labelMinggu').textContent = label;
+/* Rotasi & Acak Piket Mingguan */
+function mulberry32(seed) {
+  let a = seed >>> 0;
+  return () => {
+    a |= 0;
+    a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
 
-  let daftar = SISWA.map(s => s.panggilan);
-  let angka = Math.abs(offsetMinggu * 17 + seedAcak * 31) + 5;
-  for (let i = daftar.length - 1; i > 0; i--) {
-    angka = (angka * 9301 + 49297) % 233280;
-    const j = Math.floor((angka / 233280) * (i + 1));
-    [daftar[i], daftar[j]] = [daftar[j], daftar[i]];
+function weekIndexOf(utc) {
+  const d = new Date(utc);
+  const diffToMon = (d.getUTCDay() + 6) % 7;
+  const monday = utc - diffToMon * 864e5;
+  return Math.floor(monday / (7 * 864e5));
+}
+
+const BASE_WEEK = weekIndexOf(NOW.utc);
+let weekOffset = 0;
+let customSeed = 0;
+let highlightName = '';
+
+function getPiketForWeek(wIdx, extraSeed = 0) {
+  const rng = mulberry32((wIdx * 9301 + 49297 + extraSeed * 104729) >>> 0);
+  const pool = SISWA.map((s) => s.panggilan);
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  const schedule = {};
+  let ptr = 0;
+  [1, 2, 3, 4, 5].forEach((d) => {
+    schedule[d] = {
+      sapu: pool.slice(ptr, ptr + 3),
+      sampah: pool.slice(ptr + 3, ptr + 6),
+      pel: pool.slice(ptr + 6, ptr + 9)
+    };
+    ptr += 9;
+  });
+  return schedule;
+}
+
+function findStudentDuty(panggilan, schedule) {
+  for (const d of [1, 2, 3, 4, 5]) {
+    for (const [key, label] of TUGAS) {
+      if (schedule[d][key].includes(panggilan)) return { hari: d, tugas: label };
+    }
+  }
+  return { hari: 1, tugas: 'Menyapu' };
+}
+
+/* Navigasi & Liquid Glass */
+const SEKSI = [
+  ['beranda', 'Beranda'],
+  ['pengumuman', 'Pengumuman'],
+  ['jadwal', 'Jadwal'],
+  ['piket', 'Piket'],
+  ['anggota', 'Struktur & Anggota'],
+  ['kas', 'Uang Kas'],
+  ['galeri', 'Galeri']
+];
+
+const IKON = {
+  beranda: '<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  jadwal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  piket: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/>',
+  anggota: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.5c2.6.2 4.2 1.8 4.7 4.5"/>',
+  kas: '<rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M7 15h4"/>'
+};
+
+let activeNavId = 'beranda';
+let navLockUntil = 0;
+
+function moveLiquidPill(pillEl, targetEl, padY = 0) {
+  if (!pillEl || !targetEl) return;
+  const w = targetEl.offsetWidth;
+  const h = targetEl.offsetHeight;
+  if (!w || !h) return;
+  pillEl.style.width = `${w}px`;
+  pillEl.style.height = `${h}px`;
+  pillEl.style.transform = `translate3d(${targetEl.offsetLeft}px, ${targetEl.offsetTop - padY}px, 0)`;
+}
+
+function syncLiquidNav(id, lockMs = 0) {
+  if (!id) return;
+  if (lockMs > 0) navLockUntil = Date.now() + lockMs;
+  activeNavId = id;
+
+  document.querySelectorAll('[data-id]').forEach((a) => {
+    a.setAttribute('aria-current', a.getAttribute('data-id') === id ? 'true' : 'false');
+  });
+
+  const topActive = document.querySelector(`#topLinks a[data-id="${id}"]`);
+  if (topActive) moveLiquidPill($('topPill'), topActive, 0);
+
+  const dockTargetId = (id === 'pengumuman' || id === 'galeri') ? 'beranda' : id;
+  document.querySelectorAll('#dock a[data-id]').forEach((a) => {
+    a.setAttribute('aria-current', a.getAttribute('data-id') === dockTargetId ? 'true' : 'false');
+  });
+  const dockActive = document.querySelector(`#dock a[data-id="${dockTargetId}"]`);
+  if (dockActive) moveLiquidPill($('dockPill'), dockActive, 0);
+}
+
+/* Jadwal & Kartu Hari Ini */
+const hue = (s) => { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 360; return h; };
+const range = (t) => { const m = t.match(/(\d\d)\.(\d\d)\D+(\d\d)\.(\d\d)/); return m ? [+m[1] * 60 + +m[2], +m[3] * 60 + +m[4]] : [0, 0]; };
+
+function stateOf(r, isToday) {
+  if (!isToday || !r.t) return '';
+  const [start, end] = range(r.t);
+  if (NOW.min >= end) return 'past';
+  if (NOW.min >= start) return 'live';
+  return '';
+}
+
+function rowHTML(r, isToday) {
+  const s = stateOf(r, isToday);
+  return `<li class="${r.rest ? 'rest ' : ''}${s}" style="--s:hsl(${hue(r.mapel)} 72% 52%)"><span class="t">${esc(r.t || r.jp || '')}</span><span class="m">${esc(r.mapel)}</span>${r.guru ? `<span class="g">${esc(r.guru)}</span>` : ''}</li>`;
+}
+
+function examRows(key, withMbg) {
+  const u = DATA.ujian[key];
+  const rows = [];
+  if (withMbg) rows.push(R('06.30–07.00', 'Sarapan MBG di kelas', '', true));
+  rows.push(R('07.00–08.30', u[0][0], u[0][1]));
+  rows.push(R('08.30–10.00', u[1][0], u[1][1]));
+  return rows;
+}
+
+function scheduleFor(utc) {
+  const key = toISO(utc);
+  const w = new Date(utc).getUTCDay();
+  if (DATA.ujian[key]) return { tipe: 'ujian', rows: examRows(key, true), dow: w };
+  if (w >= 1 && w <= 5) return { tipe: 'biasa', rows: DATA.jadwal[w] || [], dow: w };
+  return null;
+}
+
+function nextSchool() {
+  for (let i = 1; i <= 7; i++) {
+    const x = NOW.utc + i * 864e5;
+    const w = new Date(x).getUTCDay();
+    if (w >= 1 && w <= 5) return x;
+  }
+  return NOW.utc;
+}
+
+function renderToday() {
+  const weekday = NOW.dow >= 1 && NOW.dow <= 5;
+  const utc = weekday ? NOW.utc : nextSchool();
+  const sch = scheduleFor(utc) || { tipe: 'biasa', rows: [], dow: 1 };
+  const { rows, dow: d } = sch;
+  const nd = new Date(utc);
+  const judul = `${HARI[d]}, ${nd.getUTCDate()} ${BULAN[nd.getUTCMonth()]}${weekday ? ' ' + nd.getUTCFullYear() : ''}`;
+  const timed = rows.filter((r) => r.t);
+
+  let status = '';
+  let on = false;
+  if (!weekday) {
+    status = 'Akhir pekan. Ini jadwal hari sekolah berikutnya.';
+  } else if (!timed.length) {
+    status = 'Hari Jumat: 1 JP = 40 menit, ikuti bel sekolah';
+  } else {
+    const live = timed.find((r) => stateOf(r, true) === 'live');
+    if (live) { status = `Sekarang: ${live.mapel}`; on = true; }
+    else if (NOW.min < range(timed[0].t)[0]) status = `Mulai pukul ${timed[0].t.slice(0, 5)}`;
+    else status = sch.tipe === 'ujian' ? 'Ujian hari ini sudah selesai' : 'Pelajaran hari ini sudah selesai';
   }
 
-  document.getElementById('piketGrid').innerHTML = [1,2,3,4,5].map((d, idx) => {
-    const grup = daftar.slice(idx * 9, (idx + 1) * 9);
+  const p = getPiketForWeek(BASE_WEEK, customSeed)[d];
+  $('today').innerHTML = `
+    <div class="today-top">
+      <span class="today-lbl">Informasi Kelas</span>
+      <span class="chip">${weekday ? (sch.tipe === 'ujian' ? 'Ujian hari ini' : 'Hari ini') : 'Jadwal berikutnya'}</span>
+    </div>
+    <h2>${esc(judul)}</h2>
+    <p class="status${on ? ' on' : ''}"><span class="dot"></span><span>${esc(status)}</span></p>
+    <ul class="rows">${rows.map((r) => rowHTML(r, weekday)).join('')}</ul>
+    <dl class="kv">
+      <div><dt>Seragam</dt><dd>${esc(DATA.seragam[d])}</dd></div>
+      <div><dt>Menyapu</dt><dd>${esc(p.sapu.join(', '))}</dd></div>
+      <div><dt>Buang sampah dan kolong bangku</dt><dd>${esc(p.sampah.join(', '))}</dd></div>
+      <div><dt>Mengepel</dt><dd>${esc(p.pel.join(', '))}</dd></div>
+    </dl>`;
+}
+
+/* Pengumuman, Ticker, Statistik */
+function relLabel(x) {
+  if (x.pin) return 'Tetap';
+  if (x.ong) return 'Berlangsung';
+  if (x.diff === 0) return 'Hari ini';
+  if (x.diff === 1) return 'Besok';
+  if (x.diff > 1) return `H-${x.diff}`;
+  if (x.diff === -1) return 'Kemarin';
+  return `${-x.diff} hari lalu`;
+}
+
+function annList() {
+  const list = DATA.pengumuman.map((a) => {
+    if (!a.tgl) return { a, pin: true, diff: 0, rank: 1 };
+    const s = parseISO(a.tgl);
+    const e = a.sampai ? parseISO(a.sampai) : s;
+    if (a.sampai && NOW.utc >= s && NOW.utc <= e) return { a, u: s, diff: 0, ong: true, rank: 0 };
+    const diff = Math.round(((a.sampai && NOW.utc > e ? e : s) - NOW.utc) / 864e5);
+    return { a, u: s, diff, rank: diff < 0 ? 2 : 0 };
+  });
+  return list.sort((x, y) => x.rank - y.rank || (x.rank === 2 ? y.diff - x.diff : x.diff - y.diff));
+}
+
+function renderAnn() {
+  const list = annList();
+  const aktif = list.filter((x) => x.rank === 0);
+  $('annCount').textContent = `${aktif.length} info aktif`;
+  $('annList').innerHTML = list.map((x) => {
+    const when = x.pin
+      ? '<div class="when"><span class="b">Aturan</span><span class="rel">Tetap</span></div>'
+      : (() => {
+          const d = new Date(x.u);
+          return `<div class="when"><span class="d">${d.getUTCDate()}</span><span class="b">${BULAN[d.getUTCMonth()].slice(0, 3)}</span><span class="rel">${relLabel(x)}</span></div>`;
+        })();
+    const isi = Array.isArray(x.a.isi)
+      ? `<ul>${x.a.isi.map((item) => `<li>${esc(item)}</li>`).join('')}</ul>`
+      : `<p>${esc(x.a.isi)}</p>`;
+    return `<li class="${x.rank === 2 ? 'old' : ''}" data-tag="${esc(x.a.tag)}">${when}<div><span class="pill">${esc(x.a.tag)}</span><h3>${esc(x.a.judul)}</h3>${isi}</div></li>`;
+  }).join('');
+
+  const grp = aktif.length
+    ? aktif.map((x) => `<span class="tick-item"><b>${esc(x.a.tag)}</b>${esc(x.a.judul)} · ${relLabel(x)}</span>`).join('')
+    : `<span class="tick-item">${esc(K.motto)}</span>`;
+  $('tickTrack').innerHTML = `<div class="tick-group">${grp}</div><div class="tick-group" aria-hidden="true">${grp}</div>`;
+}
+
+function getKasTotals() {
+  let masuk = 0;
+  let keluar = 0;
+  DATA.kas.transaksi.forEach((tx) => {
+    if (tx.tipe === 'in') masuk += tx.jumlah;
+    else keluar += tx.jumlah;
+  });
+  return { masuk, keluar, saldo: masuk - keluar };
+}
+
+function renderStats() {
+  const weekday = NOW.dow >= 1 && NOW.dow <= 5;
+  const utc = weekday ? NOW.utc : nextSchool();
+  const sch = scheduleFor(utc) || { tipe: 'biasa', rows: [], dow: 1 };
+  const n = sch.rows.filter((r) => !r.rest && !r.rutin).length;
+  const sisaUjian = UJIAN_KEYS.filter((k) => parseISO(k) >= NOW.utc).length;
+  const { saldo } = getKasTotals();
+
+  const tiles = [
+    ['Jumlah siswa', SISWA.length, 'peserta didik XI-4', '#anggota'],
+    [sch.tipe === 'ujian' ? 'Ujian hari ini' : 'Pelajaran hari ini', n, sch.tipe === 'ujian' ? 'sesi ujian ASAS' : 'mata pelajaran', '#jadwal'],
+    ['Saldo kas', rupiah(saldo), 'dikelola oleh Mutia', '#kas'],
+    sisaUjian > 0
+      ? ['Sisa hari ujian', `${sisaUjian} hari`, `sampai ${tglPanjang(UJIAN_AKHIR)}`, '#jadwal']
+      : ['Piket per hari', '9 orang', 'acak tiap minggu', '#piket'],
+    ['Info aktif', annList().filter((x) => x.rank === 0).length, 'cek pengumuman', '#pengumuman']
+  ];
+
+  $('stats').innerHTML = tiles.map((t) => `<a class="tile" href="${t[3]}"><div class="k">${t[0]}</div><div class="v">${t[1]}</div><div class="s">${t[2]}</div></a>`).join('');
+}
+
+/* Jadwal & Seragam */
+let mode = (NOW.utc <= UJIAN_AKHIR) ? 'ujian' : 'biasa';
+let selDay = (NOW.dow >= 1 && NOW.dow <= 5) ? NOW.dow : 1;
+
+function setMode(m) {
+  mode = m;
+  $('viewUjian').hidden = m !== 'ujian';
+  $('viewBiasa').hidden = m !== 'biasa';
+  $('segUjian').setAttribute('aria-pressed', m === 'ujian' ? 'true' : 'false');
+  $('segBiasa').setAttribute('aria-pressed', m === 'biasa' ? 'true' : 'false');
+  $('jadwalChip').textContent = m === 'ujian'
+    ? `ASAS ${tglPendek(parseISO(UJIAN_KEYS[0]))} sampai ${tglPendek(UJIAN_AKHIR)}`
+    : 'Senin sampai Jumat';
+}
+
+function renderExam() {
+  const todayKey = toISO(NOW.utc);
+  $('examGrid').innerHTML = UJIAN_KEYS.map((key) => {
+    const u = parseISO(key);
+    const dow = new Date(u).getUTCDay();
+    const me = key === todayKey;
+    const selesai = u < NOW.utc;
+    const badge = me ? '<small>hari ini</small>' : (selesai ? '<small>selesai</small>' : '');
     return `
-      <div class="box">
-        <span class="tag">9 Siswa</span>
-        <h3 style="margin-bottom:8px">${HARI[d]}</h3>
-        <p style="font-size:12px"><b>Menyapu:</b> ${grup.slice(0,3).join(', ')}</p>
-        <p style="font-size:12px"><b>Buang Sampah:</b> ${grup.slice(3,6).join(', ')}</p>
-        <p style="font-size:12px"><b>Mengepel:</b> ${grup.slice(6,9).join(', ')}</p>
+      <div class="bd${me ? ' me' : ''}${selesai ? ' selesai' : ''}" style="--c:${WARNA_HARI[dow]}">
+        <h3>${HARI[dow]}, ${tglPendek(u)}${badge}</h3>
+        <div class="bd-uni"><b>Seragam ${HARI[dow]}</b>${esc(DATA.seragam[dow])}</div>
+        <ul class="rows col">${examRows(key, false).map((r) => rowHTML(r, me)).join('')}</ul>
+      </div>`;
+  }).join('');
+}
+
+function renderBoard() {
+  $('board').innerHTML = [1, 2, 3, 4, 5].map((d) => {
+    const me = d === NOW.dow && !DATA.ujian[toISO(NOW.utc)];
+    return `
+      <div class="bd${me ? ' me' : ''}" style="--c:${WARNA_HARI[d]}">
+        <h3>${HARI[d]}${me ? '<small>hari ini</small>' : ''}</h3>
+        <div class="bd-uni"><b>Seragam ${HARI[d]}</b>${esc(DATA.seragam[d])}</div>
+        <ul class="rows col">${(DATA.jadwal[d] || []).map((r) => rowHTML(r, me)).join('')}</ul>
+      </div>`;
+  }).join('');
+}
+
+function renderTabs() {
+  $('tabs').innerHTML = [1, 2, 3, 4, 5].map((d) => {
+    const dot = d === NOW.dow ? '<span class="today-dot" title="Hari ini"></span>' : '';
+    return `<button class="tab" type="button" role="tab" id="tab-${d}" data-d="${d}" style="--c:${WARNA_HARI[d]}" aria-selected="${d === selDay}" tabindex="${d === selDay ? 0 : -1}">${HARI[d]}${dot}</button>`;
+  }).join('');
+}
+
+function renderDay() {
+  const isToday = selDay === NOW.dow && !DATA.ujian[toISO(NOW.utc)];
+  $('dayPanel').setAttribute('aria-labelledby', `tab-${selDay}`);
+  $('dayPanel').style.setProperty('--c', WARNA_HARI[selDay]);
+  $('dayPanel').innerHTML = `
+    <div class="bd-uni" style="margin:0 0 10px"><b>Seragam ${HARI[selDay]}</b>${esc(DATA.seragam[selDay])}</div>
+    <ul class="rows">${(DATA.jadwal[selDay] || []).map((r) => rowHTML(r, isToday)).join('')}</ul>`;
+}
+
+function pilihHari(d) {
+  selDay = d;
+  renderTabs();
+  renderDay();
+  $(`tab-${d}`).focus();
+}
+
+/* Piket Mingguan */
+function renderPiket() {
+  const targetWeek = BASE_WEEK + weekOffset;
+  const monUTC = targetWeek * 7 * 864e5;
+  const friUTC = monUTC + 4 * 864e5;
+  const prefix = weekOffset === 0 ? 'Minggu ini' : (weekOffset === 1 ? 'Minggu depan' : (weekOffset === -1 ? 'Minggu lalu' : `Minggu ${weekOffset > 0 ? '+' + weekOffset : weekOffset}`));
+  $('pkWeekLabel').textContent = `${prefix} (${tglPendek(monUTC)} – ${tglPendek(friUTC)})`;
+  $('piketChip').textContent = '9 orang/hari · 45 siswa terbagi rata';
+
+  const schedule = getPiketForWeek(targetWeek, customSeed);
+  $('piketGrid').innerHTML = [1, 2, 3, 4, 5].map((d) => {
+    const me = d === NOW.dow && weekOffset === 0;
+    const p = schedule[d];
+    const groups = TUGAS.map(([key, label]) => {
+      const items = p[key].map((n) => `<li class="${highlightName === n ? 'hl' : ''}" data-piket-name="${esc(n)}">${esc(n)}</li>`).join('');
+      return `<div class="grp"><span class="gl">${label}</span><ul>${items}</ul></div>`;
+    }).join('');
+    return `<div class="pk${me ? ' me' : ''}" style="--c:${WARNA_HARI[d]}"><h3>${HARI[d]}${me ? '<small>hari ini</small>' : ''}</h3><div class="pk-body">${groups}</div></div>`;
+  }).join('');
+}
+
+/* Struktur & Anggota */
+const initials = (n) => n.replace(/^RD\.\s*/i, '').split(/\s+/).slice(0, 2).map((w) => w.charAt(0)).join('').toUpperCase();
+const avatarColor = (i) => `hsl(${(i * 47 + 14) % 360} 58% 42%)`;
+
+function avatar(m, idx) {
+  const init = esc(initials(m.nama));
+  const inner = m.foto
+    ? `<img src="${esc(m.foto)}" alt="${esc(m.nama)}" data-init="${init}" onerror="this.parentElement.textContent=this.dataset.init">`
+    : init;
+  return `<span class="av" style="background:${avatarColor(idx)}">${inner}</span>`;
+}
+
+function renderStruktur() {
+  $('orgGrid').innerHTML = DATA.struktur.map((st, sIdx) => {
+    const siswaIdx = st.absen ? SISWA.findIndex((s) => s.absen === st.absen) : -1;
+    const siswaObj = siswaIdx !== -1 ? SISWA[siswaIdx] : null;
+    const fotoSrc = st.foto || (siswaObj && siswaObj.foto) || '';
+    const bg = st.wali ? 'rgba(255,255,255,.22)' : (siswaIdx !== -1 ? avatarColor(siswaIdx) : avatarColor(sIdx * 3));
+    const initStr = esc(initials(st.nama));
+    const avHTML = fotoSrc
+      ? `<img src="${esc(fotoSrc)}" alt="${esc(st.nama)}" data-init="${initStr}" onerror="this.parentElement.textContent=this.dataset.init">`
+      : initStr;
+
+    return `
+      <button class="org-card${st.wali ? ' wali' : ''}" type="button" data-org-idx="${sIdx}">
+        <div class="org-av" style="background:${bg}">${avHTML}</div>
+        <div class="org-info">
+          <div class="org-role-row"><span class="org-role">${esc(st.jabatan)}</span><span class="org-kode">${esc(st.kode)}</span></div>
+          <span class="org-name">${esc(st.nama)}</span>
+          <span class="org-sub">${esc(st.ket)}</span>
+        </div>
+      </button>`;
+  }).join('');
+}
+
+let filterJK = 'ALL';
+
+function renderMembers() {
+  const q = ($('cari').value || '').trim().toLowerCase();
+  const thisWeekSchedule = getPiketForWeek(BASE_WEEK, customSeed);
+  const out = [];
+
+  SISWA.forEach((m, i) => {
+    if (filterJK !== 'ALL' && m.jk !== filterJK) return;
+    const hay = `${m.nama} ${m.panggilan} ${m.nis} ${m.peran || ''}`.toLowerCase();
+    if (q && !hay.includes(q)) return;
+
+    const duty = findStudentDuty(m.panggilan, thisWeekSchedule);
+    const subRole = m.peran ? m.peran : `Piket ${HARI[duty.hari]} · ${duty.tugas}`;
+    const cardCls = m.dev ? ' dev' : (m.peran ? ' star' : '');
+
+    out.push(`
+      <button class="mem${cardCls}" type="button" data-i="${i}">
+        <div class="mem-top">${avatar(m, i)}<span class="abs-tag">#${String(m.absen).padStart(2, '0')} · ${m.jk}</span></div>
+        <span><span class="n">${esc(m.nama)}</span><span class="r">${esc(subRole)}</span></span>
+      </button>`);
+  });
+
+  $('members').innerHTML = out.length ? out.join('') : `<p class="empty">Tidak ada siswa yang cocok dengan "${esc(q)}".</p>`;
+  $('memCount').textContent = `${out.length !== SISWA.length ? out.length + ' dari ' : ''}${SISWA.length} peserta didik`;
+}
+
+function openSiswaModal(idx) {
+  const m = SISWA[idx];
+  if (!m) return;
+  const dutyNow = findStudentDuty(m.panggilan, getPiketForWeek(BASE_WEEK, customSeed));
+  const dutyNext = findStudentDuty(m.panggilan, getPiketForWeek(BASE_WEEK + 1, customSeed));
+  const roleLabel = m.peran || 'Peserta Didik XI-4';
+  const roleBg = m.dev ? 'background:rgba(5,150,105,.24);color:#34d399' : '';
+
+  const alerts = [];
+  if (m.ulangTahun) alerts.push(`<div class="alert-box bday"><small>Ucapan Ulang Tahun</small>${esc(m.ulangTahun)}</div>`);
+  if (m.kasNunggak) alerts.push(`<div class="alert-box kas"><small>Catatan Uang Kas</small>${esc(m.kasNunggak)}</div>`);
+  if (m.tugasNunggak) alerts.push(`<div class="alert-box tugas"><small>Catatan Tugas / Remedial</small>${esc(m.tugasNunggak)}</div>`);
+
+  $('dlgBody').innerHTML = `
+    <div class="dlg-top">${avatar(m, idx)}<div><h3>${esc(m.nama)}</h3><span class="chip" style="${roleBg}">${esc(roleLabel)}</span></div></div>
+    <div class="dlg-meta">
+      <span>No. Absen: <b>${m.absen}</b></span>
+      <span>NIS: <b>${esc(m.nis)}</b></span>
+      <span>Nama Panggilan: <b>${esc(m.panggilan)} (${m.jk === 'L' ? 'Laki-laki' : 'Perempuan'})</b></span>
+      <span>Piket Minggu Ini: <b>${HARI[dutyNow.hari]} — ${esc(dutyNow.tugas)}</b></span>
+      <span>Piket Minggu Depan: <b>${HARI[dutyNext.hari]} — ${esc(dutyNext.tugas)}</b></span>
+    </div>
+    ${alerts.length ? `<div class="dlg-alerts">${alerts.join('')}</div>` : ''}
+    <button class="btn ghost" type="button" id="dlgClose">Tutup</button>`;
+
+  const dlg = $('dlg');
+  $('dlgClose').addEventListener('click', () => dlg.close());
+  if (typeof dlg.showModal === 'function') dlg.showModal();
+  else dlg.setAttribute('open', '');
+}
+
+function openStrukturModal(sIdx) {
+  const st = DATA.struktur[sIdx];
+  if (!st) return;
+  if (st.absen) {
+    const idx = SISWA.findIndex((s) => s.absen === st.absen);
+    if (idx !== -1) { openSiswaModal(idx); return; }
+  }
+  const init = esc(initials(st.nama));
+  const av = `<span class="av" style="background:linear-gradient(135deg,#7c3aed,#4c1d95)">${init}</span>`;
+  $('dlgBody').innerHTML = `
+    <div class="dlg-top">${av}<div><h3>${esc(st.nama)}</h3><span class="chip">${esc(st.jabatan)}</span></div></div>
+    <div class="dlg-meta">
+      <span>Jabatan: <b>${esc(st.jabatan)} (${esc(st.kode)})</b></span>
+      <span>Keterangan: <b>${esc(st.ket)}</b></span>
+      <span>Kelas Binaan: <b>${esc(K.kode)} ${esc(K.julukan)} · ${esc(K.sekolah)}</b></span>
+    </div>
+    <button class="btn ghost" type="button" id="dlgClose">Tutup</button>`;
+  const dlg = $('dlg');
+  $('dlgClose').addEventListener('click', () => dlg.close());
+  if (typeof dlg.showModal === 'function') dlg.showModal();
+  else dlg.setAttribute('open', '');
+}
+
+/* Uang Kas */
+function renderKas() {
+  const { masuk, keluar, saldo } = getKasTotals();
+  $('kasSummary').innerHTML = `
+    <div class="kas-card main"><div class="kl">Saldo Kas Saat Ini</div><div class="kv2">${rupiah(saldo)}</div><div class="ks">Dikelola oleh ${esc(DATA.kas.pengelola)}</div></div>
+    <div class="kas-card"><div class="kl">Total Pemasukan</div><div class="kv2" style="color:var(--ok)">+${rupiah(masuk)}</div><div class="ks">Akumulasi kas XI-4</div></div>
+    <div class="kas-card"><div class="kl">Total Pengeluaran</div><div class="kv2" style="color:var(--accent)">-${rupiah(keluar)}</div><div class="ks">Perlengkapan & kebutuhan kelas</div></div>`;
+
+  $('txCount').textContent = `${DATA.kas.transaksi.length} transaksi`;
+  $('txList').innerHTML = DATA.kas.transaksi.map((tx) => `
+    <div class="tx-row">
+      <div><b>${esc(tx.ket)}</b><small>${esc(tx.tgl)}</small></div>
+      <span class="tx-amt ${tx.tipe}">${tx.tipe === 'in' ? '+' : '-'}${rupiah(tx.jumlah)}</span>
+    </div>`).join('');
+
+  $('needCount').textContent = `${DATA.kas.kebutuhan.length} item kebutuhan`;
+  $('needList').innerHTML = DATA.kas.kebutuhan.map((nd) => `
+    <div class="need-item">
+      <div><b>${esc(nd.item)}</b><small>${esc(nd.ket)}</small></div>
+      <div class="need-right">
+        <span class="need-price">${rupiah(nd.estimasi)}</span>
+        <span class="need-st ${esc(nd.cls)}">${esc(nd.status)}</span>
       </div>
-    `;
-  }).join('');
-}
-function geserMinggu(arah) { offsetMinggu += arah; tampilPiket(); }
-function acakPiket() { seedAcak++; tampilPiket(); }
+    </div>`).join('');
 
-function tampilSiswa() {
-  const kata = document.getElementById('cariSiswa').value.toLowerCase();
-  const hasil = SISWA.filter(s => s.nama.toLowerCase().includes(kata) || String(s.absen) === kata);
-  document.getElementById('memberGrid').innerHTML = hasil.map(s => {
-    const cls = s.dev ? 'mem dev' : (s.peran ? 'mem pengurus' : 'mem');
-    const av = s.foto ? `<img src="${s.foto}" onerror="this.parentElement.textContent='${s.nama[0]}'">` : s.nama[0];
-    return `
-      <button class="${cls}" onclick="bukaProfil(${s.absen})">
-        <div class="mem-av">${av}</div>
-        <b style="font-size:13px;display:block">#${s.absen} ${s.nama}</b>
-        <small style="opacity:.85;font-size:11px">${s.peran || 'Peserta Didik XI-4'}</small>
-      </button>
-    `;
+  const belumSet = new Set(DATA.kas.belumBayarAbsen);
+  const lunasCount = SISWA.length - belumSet.size;
+  $('kasStatChip').textContent = `${lunasCount} lunas · ${belumSet.size} belum`;
+  $('kasStudentList').innerHTML = SISWA.map((s) => {
+    const belum = belumSet.has(s.absen);
+    return `<span class="kbadge ${belum ? 'belum' : 'lunas'}">${s.absen}. ${esc(s.panggilan)} (${belum ? 'Belum' : 'Lunas'})</span>`;
   }).join('');
 }
 
-function bukaProfil(absen) {
-  const s = SISWA.find(x => x.absen === absen);
-  document.getElementById('modalIsi').innerHTML = `
-    <span class="tag">Absen #${s.absen} · NIS ${s.nis}</span>
-    <h3 style="margin:6px 0">${s.nama}</h3>
-    <p style="font-size:13px;color:var(--muted)">Jabatan: <b>${s.peran || 'Siswa XI-4 Socionomics'}</b></p>
-    ${s.catatan ? `<p style="margin-top:10px;padding:10px;background:#ffe4e6;color:#be123c;border-radius:10px;font-size:12px"><b>Catatan:</b> ${s.catatan}</p>` : ''}
-    <button class="btn btn-putih" style="margin-top:14px;width:100%;border:1px solid var(--line)" onclick="document.getElementById('modalSiswa').close()">Tutup</button>
-  `;
-  document.getElementById('modalSiswa').showModal();
-}
-
-function tampilKas() {
-  let masuk = 0, keluar = 0;
-  KAS_DATA.transaksi.forEach(t => t.tipe === 'in' ? masuk += t.jml : keluar += t.jml);
-  const saldo = masuk - keluar;
-
-  document.getElementById('statSaldo').textContent = rp(saldo);
-  document.getElementById('kasHeader').innerHTML = `
-    <span style="font-size:12px;opacity:.9">Saldo Kas Saat Ini (Setoran Rp2.000/minggu)</span>
-    <h3 style="font-size:32px;font-weight:900;margin:4px 0">${rp(saldo)}</h3>
-    <p style="font-size:12px">Pemasukan: ${rp(masuk)} · Pengeluaran: ${rp(keluar)} · Pengelola: <b>${KAS_DATA.pengelola}</b></p>
-  `;
-
-  document.getElementById('txList').innerHTML = KAS_DATA.transaksi.map(t => `
-    <div class="tx-row">
-      <div><b>${t.ket}</b><br><small style="color:var(--muted)">${t.tgl}</small></div>
-      <span class="${t.tipe}">${t.tipe === 'in' ? '+' : '-'}${rp(t.jml)}</span>
-    </div>
-  `).join('');
-
-  document.getElementById('needList').innerHTML = KAS_DATA.kebutuhan.map(k => `
-    <div class="tx-row">
-      <div><b>${k.item}</b><br><small style="color:var(--muted)">Status: ${k.status}</small></div>
-      <b>${rp(k.harga)}</b>
-    </div>
-  `).join('');
-
-  document.getElementById('statusKasSiswa').innerHTML = SISWA.map(s => {
-    const belum = KAS_DATA.belumBayar.includes(s.absen);
-    return `<span class="kbadge ${belum ? 'belum' : 'lunas'}">${s.absen}. ${s.panggilan} (${belum ? 'Belum' : 'Lunas'})</span>`;
+/* Galeri */
+function renderGaleri() {
+  $('galCount').textContent = `${DATA.galeri.length} dokumentasi`;
+  $('galGrid').innerHTML = DATA.galeri.map((g, i) => {
+    const a = (i * 57 + 345) % 360;
+    const b = (a + 60) % 360;
+    const badge = g.featured ? '<span class="featured-badge">Foto Bersama XI-4</span>' : '';
+    const inner = g.foto
+      ? `${badge}<img src="${esc(g.foto)}" alt="${esc(g.judul)}" loading="lazy" onerror="this.parentElement.innerHTML='<span class=placeholder-lbl>foto belum ditambahkan</span>'">`
+      : '<span class="placeholder-lbl">foto belum ditambahkan</span>';
+    return `<figure data-gal="${i}"><div class="ph" style="--a:${a};--b:${b}">${inner}</div><figcaption><b>${esc(g.judul)}</b><small>${esc(g.ket)}</small></figcaption></figure>`;
   }).join('');
 }
 
-tampilHariIni();
-tampilPengumuman();
-pilihMode('ujian');
-tampilPiket();
-tampilSiswa();
-tampilKas();
+/* Inisialisasi UI & Event */
+function initStaticUI() {
+  mountLogo($('brandLogo'));
+  mountLogo($('heroEmblem'));
+  mountLogo($('aboutLogo'));
+
+  $('brandTitle').textContent = K.julukan;
+  $('brandSub').textContent = `${K.nama} · Kelas ${K.kode}`;
+  $('schoolLine').textContent = `Website Resmi Kelas ${K.kode} · ${K.sekolah}`;
+  $('heroTitle').textContent = K.julukan;
+  $('heroTag').textContent = K.tagline;
+  $('motto').textContent = K.motto;
+
+  $('heroBoard').innerHTML = `
+    <div class="hb-head"><b>Aktivitas & Sorotan Kelas</b><span>${DATA.infoDepan.length} catatan aktif</span></div>
+    ${DATA.infoDepan.map((item) => `<div class="hb-item ${esc(item.tipe)}"><span class="hb-badge">${esc(item.badge)}</span><div class="hb-text">${item.teks}</div></div>`).join('')}`;
+
+  $('facts').innerHTML = [
+    ['Wali kelas', K.wali],
+    ['Peserta didik', `${SISWA.length} siswa`],
+    ['Periode', `${K.semester} · ${K.tahun}`]
+  ].map(([k, v]) => `<li><span class="k">${k}</span><span class="v">${esc(v)}</span></li>`).join('');
+
+  $('topLinks').insertAdjacentHTML('beforeend', SEKSI.map(([id, label]) => `<a href="#${id}" data-id="${id}">${label}</a>`).join(''));
+  const dockNama = { beranda:'Beranda', jadwal:'Jadwal', piket:'Piket', anggota:'Anggota', kas:'Kas' };
+  $('dock').insertAdjacentHTML('beforeend', ['beranda', 'jadwal', 'piket', 'anggota', 'kas'].map((id) =>
+    `<a href="#${id}" data-id="${id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IKON[id]}</svg>${dockNama[id]}</a>`
+  ).join(''));
+
+  $('footName').textContent = `${K.julukan} · Kelas ${K.kode}`;
+  $('footLine').textContent = `Website Resmi Kelas ${K.kode} ${K.julukan} — ${K.sekolah} · Wali Kelas: ${K.wali}. Dibuat oleh Muhammad Kamal.`;
+}
+
+function setMenu(open) {
+  const drawer = $('drawer');
+  const menuBtn = $('menuBtn');
+  document.body.classList.toggle('menu-open', open);
+  drawer.inert = !open;
+  menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  if (open) $('menuClose').focus();
+  else if (document.activeElement && drawer.contains(document.activeElement)) menuBtn.focus();
+}
+
+function bindEvents() {
+  $('menuBtn').addEventListener('click', () => setMenu(true));
+  $('menuClose').addEventListener('click', () => setMenu(false));
+  $('scrim').addEventListener('click', () => setMenu(false));
+  $('drawer').addEventListener('click', (e) => { if (e.target.closest('[data-close]')) setMenu(false); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && document.body.classList.contains('menu-open')) setMenu(false);
+  });
+
+  $('toTop').addEventListener('click', () => {
+    syncLiquidNav('beranda', 800);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  $('topLinks').addEventListener('click', (e) => {
+    const a = e.target.closest('a[data-id]');
+    if (a) syncLiquidNav(a.getAttribute('data-id'), 850);
+  });
+
+  $('dock').addEventListener('click', (e) => {
+    const a = e.target.closest('a[data-id]');
+    if (a) syncLiquidNav(a.getAttribute('data-id'), 850);
+  });
+
+  $('segUjian').addEventListener('click', () => setMode('ujian'));
+  $('segBiasa').addEventListener('click', () => setMode('biasa'));
+
+  $('tabs').addEventListener('click', (e) => {
+    const b = e.target.closest('.tab');
+    if (b) pilihHari(+b.getAttribute('data-d'));
+  });
+  $('tabs').addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    e.preventDefault();
+    pilihHari(e.key === 'ArrowRight' ? (selDay % 5) + 1 : ((selDay + 3) % 5) + 1);
+  });
+
+  $('pkPrev').addEventListener('click', () => { weekOffset--; renderPiket(); });
+  $('pkNext').addEventListener('click', () => { weekOffset++; renderPiket(); });
+  $('pkShuffle').addEventListener('click', () => {
+    customSeed++;
+    renderPiket();
+    renderToday();
+    renderMembers();
+  });
+  $('piketGrid').addEventListener('click', (e) => {
+    const li = e.target.closest('li[data-piket-name]');
+    if (!li) return;
+    const n = li.getAttribute('data-piket-name');
+    highlightName = (highlightName === n) ? '' : n;
+    $('pkHint').textContent = highlightName ? `Menyorot jadwal piket: ${highlightName}` : 'Klik nama siswa untuk menyorot jadwal piketnya';
+    renderPiket();
+  });
+
+  $('cari').addEventListener('input', renderMembers);
+  document.querySelectorAll('.fpill').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      filterJK = btn.getAttribute('data-jk');
+      document.querySelectorAll('.fpill').forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+      renderMembers();
+    });
+  });
+
+  $('orgGrid').addEventListener('click', (e) => {
+    const card = e.target.closest('.org-card');
+    if (card) openStrukturModal(+card.getAttribute('data-org-idx'));
+  });
+
+  $('members').addEventListener('click', (e) => {
+    const b = e.target.closest('.mem');
+    if (b) openSiswaModal(+b.getAttribute('data-i'));
+  });
+
+  $('dlg').addEventListener('click', (e) => { if (e.target === $('dlg')) $('dlg').close(); });
+
+  const aboutDlg = $('aboutDlg');
+  $('openAboutBtn')?.addEventListener('click', () => {
+    setMenu(false);
+    if (typeof aboutDlg.showModal === 'function') aboutDlg.showModal();
+    else aboutDlg.setAttribute('open', '');
+  });
+  $('aboutClose').addEventListener('click', () => aboutDlg.close());
+  aboutDlg.addEventListener('click', (e) => { if (e.target === aboutDlg) aboutDlg.close(); });
+
+  const lbDlg = $('lbDlg');
+  $('galGrid').addEventListener('click', (e) => {
+    const fig = e.target.closest('figure[data-gal]');
+    if (!fig) return;
+    const g = DATA.galeri[+fig.getAttribute('data-gal')];
+    if (!g || !g.foto) return;
+    $('lbImg').src = g.foto;
+    $('lbImg').alt = g.judul;
+    $('lbTitle').textContent = g.judul;
+    $('lbSub').textContent = g.ket;
+    if (typeof lbDlg.showModal === 'function') lbDlg.showModal();
+    else lbDlg.setAttribute('open', '');
+  });
+  $('lbClose').addEventListener('click', () => lbDlg.close());
+  lbDlg.addEventListener('click', (e) => { if (e.target === lbDlg) lbDlg.close(); });
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      if (Date.now() < navLockUntil) return;
+      entries.forEach((en) => {
+        if (en.isIntersecting) syncLiquidNav(en.target.id, 0);
+      });
+    }, { rootMargin: '-35% 0px -58% 0px' });
+    SEKSI.forEach(([id]) => { const el = $(id); if (el) io.observe(el); });
+  }
+
+  window.addEventListener('resize', () => syncLiquidNav(activeNavId, 0));
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => syncLiquidNav(activeNavId, 0));
+  }
+}
+
+function renderLive() {
+  renderToday();
+  renderExam();
+  renderBoard();
+  renderDay();
+  renderPiket();
+  renderAnn();
+  renderStats();
+  renderKas();
+  renderGaleri();
+}
+
+function initApp() {
+  try {
+    initStaticUI();
+    bindEvents();
+    setMode(mode);
+    renderTabs();
+    renderStruktur();
+    renderMembers();
+    renderLive();
+    requestAnimationFrame(() => syncLiquidNav('beranda', 0));
+  } catch (err) {
+    console.error('Gagal memuat halaman:', err);
+  }
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initApp);
+} else {
+  initApp();
+}
+
+setInterval(() => {
+  const n = getJakartaTime();
+  if (n.min !== NOW.min || n.utc !== NOW.utc) {
+    NOW = n;
+    renderLive();
+  }
+}, 30000);
+})();
 </script>
 </body>
 </html>
