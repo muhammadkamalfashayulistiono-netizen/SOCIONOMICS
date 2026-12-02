@@ -13,7 +13,7 @@ jobs:
       - name: 1. Ambil Kode dari GitHub
         uses: actions/checkout@v4
 
-      - name: 2. Siapkan Node.js & Java 17
+      - name: 2. Siapkan Node.js & Java 21
         uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -21,7 +21,7 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
-          java-version: '17'
+          java-version: '21'
 
       - name: 3. Siapkan Folder Web (www)
         run: |
@@ -36,7 +36,7 @@ jobs:
         run: |
           npm init -y
           npm install @capacitor/core @capacitor/cli @capacitor/android
-          npx cap init "Socionomics XI-4" "com.sman4tsm.socionomics" --web-dir=www
+          npx cap init "SOCIONOMICS Beta Tester IYahh" "com.sman4tsm.socionomics" --web-dir=www
           npx cap add android
           npx cap sync android
 
@@ -45,9 +45,10 @@ jobs:
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk "app/build/outputs/apk/debug/SOCIONOMICS Beta Tester IYahh.apk"
 
       - name: 6. Upload File APK (Siap Download)
         uses: actions/upload-artifact@v4
         with:
-          name: Socionomics-XI4-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: SOCIONOMICS-Beta-Tester-IYahh
+          path: "android/app/build/outputs/apk/debug/SOCIONOMICS Beta Tester IYahh.apk"
