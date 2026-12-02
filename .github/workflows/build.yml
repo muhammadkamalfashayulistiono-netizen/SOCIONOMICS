@@ -13,7 +13,7 @@ jobs:
       - name: 1. Ambil Kode dari GitHub
         uses: actions/checkout@v4
 
-      - name: 2. Siapkan Node.js & Java 21
+      - name: 2. Siapkan Node.js & Java 17
         uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -21,9 +21,12 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
-          java-version: '21'
+          java-version: '17'
 
-      - name: 3. Siapkan Folder Web (www)
+      - name: 3. Terima Lisensi Android SDK
+        run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
+
+      - name: 4. Siapkan Folder Web (www)
         run: |
           mkdir -p www
           cp index.html www/
@@ -32,22 +35,22 @@ jobs:
           cp *.jpe www/ 2>/dev/null || true
           cp *.png www/ 2>/dev/null || true
 
-      - name: 4. Install Capacitor & Buat Project Android
+      - name: 5. Install Capacitor & Buat Project Android
         run: |
           npm init -y
-          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
           npx cap init "SOCIONOMICS Beta Tester IYahh" "com.sman4tsm.socionomics" --web-dir=www
           npx cap add android
           npx cap sync android
 
-      - name: 5. Compile Jadi File APK
+      - name: 6. Compile Jadi File APK
         run: |
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
           cp app/build/outputs/apk/debug/app-debug.apk "app/build/outputs/apk/debug/SOCIONOMICS Beta Tester IYahh.apk"
 
-      - name: 6. Upload File APK (Siap Download)
+      - name: 7. Upload File APK (Siap Download)
         uses: actions/upload-artifact@v4
         with:
           name: SOCIONOMICS-Beta-Tester-IYahh
