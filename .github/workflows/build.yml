@@ -26,21 +26,26 @@ jobs:
       - name: 3. Terima Lisensi Android SDK
         run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
 
-      - name: 4. Siapkan Folder Web (www)
+      - name: 4. Siapkan Folder Web (www) & Aset Ikon
         run: |
-          mkdir -p www
+          mkdir -p www assets
           cp index.html www/
           cp *.jpg www/ 2>/dev/null || true
           cp *.jpeg www/ 2>/dev/null || true
           cp *.jpe www/ 2>/dev/null || true
           cp *.png www/ 2>/dev/null || true
+          if [ -f logo.jpg ]; then
+            cp logo.jpg assets/icon.jpg
+            cp logo.jpg assets/splash.jpg
+          fi
 
-      - name: 5. Install Capacitor & Buat Project Android
+      - name: 5. Install Capacitor & Generate Ikon Aplikasi
         run: |
           npm init -y
-          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/assets
           npx cap init "SOCIONOMICS Beta Tester IYahh" "com.sman4tsm.socionomics" --web-dir=www
           npx cap add android
+          npx capacitor-assets generate --android || true
           npx cap sync android
 
       - name: 6. Compile Jadi File APK
